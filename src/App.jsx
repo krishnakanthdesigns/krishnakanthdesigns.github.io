@@ -36,11 +36,11 @@ export default function App() {
   const lenisRef = useRef(null);
   const scrollStopTimerRef = useRef(null);
 
-  // Real asset-aware preloader: stays visible until 3D models load (with 6s safety cap)
+  // Real asset-aware preloader: snappy fade-out as soon as opening assets are ready (950ms max cap)
   useEffect(() => {
     if (!assetsLoading && loadProgress >= 99) {
-      const doneTimer = setTimeout(() => setIsLoading(false), 350);
-      const ticketTimer = setTimeout(() => setTicketReady(true), 850);
+      const doneTimer = setTimeout(() => setIsLoading(false), 150);
+      const ticketTimer = setTimeout(() => setTicketReady(true), 450);
       return () => {
         clearTimeout(doneTimer);
         clearTimeout(ticketTimer);
@@ -52,7 +52,7 @@ export default function App() {
     const safetyTimer = setTimeout(() => {
       setIsLoading(false);
       setTicketReady(true);
-    }, 2400);
+    }, 950);
     return () => clearTimeout(safetyTimer);
   }, []);
 
