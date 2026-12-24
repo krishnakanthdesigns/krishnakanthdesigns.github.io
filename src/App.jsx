@@ -23,9 +23,7 @@ function getActiveStationIndex(progress) {
 }
 
 export default function App() {
-  const { active: assetsLoading, progress: loadProgress } = useProgress();
   const [isLoading, setIsLoading] = useState(true);
-  const [readyToBoard, setReadyToBoard] = useState(false);
   const [ticketReady, setTicketReady] = useState(false);
   const [classicMode, setClassicMode] = useState(false);
   const [showreelOpen, setShowreelOpen] = useState(false);
@@ -52,23 +50,10 @@ export default function App() {
     setActiveStationIdx(0);
   }, []);
 
-  // Show "Board the Train" button as soon as opening assets are ready (950ms max cap)
-  useEffect(() => {
-    if (!assetsLoading && loadProgress >= 99) {
-      const t = setTimeout(() => setReadyToBoard(true), 150);
-      return () => clearTimeout(t);
-    }
-  }, [assetsLoading, loadProgress]);
-
-  useEffect(() => {
-    const safetyTimer = setTimeout(() => setReadyToBoard(true), 950);
-    return () => clearTimeout(safetyTimer);
-  }, []);
-
   const handleBoardTrain = (withSound = true) => {
     setSoundEnabled(withSound);
     setIsLoading(false);
-    setTimeout(() => setTicketReady(true), 450);
+    setTimeout(() => setTicketReady(true), 350);
     if (withSound) {
       lastAnnouncedRef.current = 'mas';
       announceStation('mas');
@@ -190,35 +175,21 @@ export default function App() {
         <h1 className="font-display text-4xl md:text-5xl font-extrabold tracking-tight uppercase text-[#2B2927]">
           KRISHNAKANTH
         </h1>
-        {!readyToBoard ? (
-          <>
-            <div className="mt-6 w-60 h-2.5 rounded-full bg-[#8C6249]/20 overflow-hidden relative">
-              <div
-                className="h-full rounded-full bg-[#B84A39] transition-all duration-300 ease-out"
-                style={{ width: `${Math.max(12, Math.round(loadProgress))}%` }}
-              />
-            </div>
-            <p className="mt-3 font-mono text-[11px] font-bold tracking-[0.18em] text-[#8C6249] uppercase">
-              LOADING 3D WORLD • {Math.round(loadProgress)}%
-            </p>
-          </>
-        ) : (
-          <div className="mt-7 flex flex-col items-center gap-3">
-            <button
-              onClick={() => handleBoardTrain(true)}
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#F6C343] hover:bg-[#eab32b] active:translate-y-0.5 text-[#2B2927] border-2 border-[#2B2927] px-7 py-3 font-display text-base md:text-lg font-extrabold uppercase tracking-wider shadow-[0_4px_0_#2B2927] transition-all cursor-pointer"
-            >
-              <Volume2 className="w-4 h-4 text-[#B84A39]" />
-              <span>Board the Train →</span>
-            </button>
-            <button
-              onClick={() => handleBoardTrain(false)}
-              className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#8C6249] hover:text-[#2B2927] transition-colors cursor-pointer"
-            >
-              Enter without sound
-            </button>
-          </div>
-        )}
+        <div className="mt-7 flex flex-col items-center gap-3">
+          <button
+            onClick={() => handleBoardTrain(true)}
+            className="inline-flex items-center gap-2.5 rounded-full bg-[#F6C343] hover:bg-[#eab32b] active:translate-y-0.5 text-[#2B2927] border-2 border-[#2B2927] px-7 py-3 font-display text-base md:text-lg font-extrabold uppercase tracking-wider shadow-[0_4px_0_#2B2927] transition-all cursor-pointer"
+          >
+            <Volume2 className="w-4 h-4 text-[#B84A39]" />
+            <span>Board the Train →</span>
+          </button>
+          <button
+            onClick={() => handleBoardTrain(false)}
+            className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#8C6249] hover:text-[#2B2927] transition-colors cursor-pointer"
+          >
+            Enter without sound
+          </button>
+        </div>
       </div>
 
       {/* 3D Isometric Clay Experience Canvas */}
