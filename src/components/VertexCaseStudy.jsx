@@ -23,14 +23,12 @@ import {
   Zap,
 } from 'lucide-react';
 
-const LIVE_PROTOTYPE_URL =
-  'https://krishnakanthdesigns.github.io/krishnakanthportfolioworks/vertex-case-study/prototype/index.html';
+const LIVE_PROTOTYPE_URL = './vertex-prototype/index.html';
 
 export default function VertexCaseStudy({ onClose, onOpenSmartChef }) {
   const scrollContainerRef = useRef(null);
   const [readProgress, setReadProgress] = useState(0);
   const [compareMode, setCompareMode] = useState('before');
-  const [activeScreen, setActiveScreen] = useState('schedule');
 
   useEffect(() => {
     const el = scrollContainerRef.current;
@@ -536,44 +534,34 @@ export default function VertexCaseStudy({ onClose, onOpenSmartChef }) {
           </div>
         </section>
 
-        {/* 04 // PRODUCT EXPERIENCE (CLEAN TABBED UI SHOWCASE) */}
-        <section id="v-screens" className="scroll-mt-24 space-y-8">
+        {/* 04 // PRODUCT EXPERIENCE (EXACT LIVE VERTEX PROTOTYPE) */}
+        <section id="v-screens" className="scroll-mt-24 space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#B84A39]">
                 04 // Product Experience
               </p>
               <h2 className="font-display text-4xl md:text-5xl font-extrabold uppercase leading-tight text-[#2B2927]">
-                Four core interfaces, <span className="text-[#8C6249]">one unified system.</span>
+                Explore the exact <span className="text-[#8C6249]">live Vertex prototype.</span>
               </h2>
+              <p className="text-sm text-[#2B2927]/75">
+                Interact directly with the real Resource Schedule, Actionable Mail, Role-Aware Quick Actions, and Notification Triggers right inside the frame below.
+              </p>
             </div>
+
+            <a
+              href={LIVE_PROTOTYPE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#2B2927] hover:bg-[#B84A39] text-[#FFF6E5] px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wider transition-colors self-start"
+            >
+              <span>Open Full-Screen</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
           </div>
 
-          {/* Screen Tabs */}
-          <div className="flex flex-wrap gap-2">
-            {[
-              { id: 'schedule', label: '01 Resource Schedule' },
-              { id: 'mail', label: '02 Actionable Mail' },
-              { id: 'quick', label: '03 Quick Actions' },
-              { id: 'notifs', label: '04 Notification Triggers' },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveScreen(tab.id)}
-                className={`rounded-full px-4 py-2 font-display text-sm font-extrabold uppercase tracking-wider transition-all border ${
-                  activeScreen === tab.id
-                    ? 'bg-[#2B2927] text-[#FFF6E5] border-[#2B2927] shadow-sm'
-                    : 'bg-[#FFFDF9] text-[#2B2927]/75 border-[#8C6249]/20 hover:border-[#B84A39]'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Active Screen Frame */}
+          {/* Exact Live Vertex Prototype Embedded in Sunlit Browser Frame */}
           <div className="rounded-3xl bg-[#FFFDF9] border border-[#8C6249]/20 overflow-hidden shadow-[0_18px_45px_rgba(140,98,73,0.12)]">
-            {/* Browser Top Bar */}
             <div className="bg-[#F4E9D8]/70 border-b border-[#8C6249]/15 px-5 py-3 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#B84A39]/70" />
@@ -581,260 +569,21 @@ export default function VertexCaseStudy({ onClose, onOpenSmartChef }) {
                 <span className="w-2.5 h-2.5 rounded-full bg-[#2E7D5B]/70" />
               </div>
               <span className="font-mono text-[11px] text-[#8C6249]">
-                app.vertexflowops.internal/{activeScreen}
+                app.vertexflowops.internal
               </span>
-              <span className="font-mono text-[10px] font-bold uppercase text-[#2E7D5B]">
-                Live System UI
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase text-[#2E7D5B]">
+                <span className="w-2 h-2 rounded-full bg-[#2E7D5B] animate-pulse" />
+                Live Interactive Prototype
               </span>
             </div>
 
-            <div className="p-6 md:p-8">
-              {activeScreen === 'schedule' && (
-                <div className="space-y-5">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                      <h3 className="font-display text-2xl font-extrabold uppercase text-[#2B2927]">
-                        Crew Work Blocking &amp; Weekly Planner
-                      </h3>
-                      <p className="text-xs text-[#2B2927]/70">
-                        Allocate weekly production blocks, spot holds immediately, and route finished work to QC.
-                      </p>
-                    </div>
-                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#B84A39] text-[#FFF6E5] px-3.5 py-2 font-display text-xs font-bold uppercase tracking-wider self-start">
-                      <Plus className="w-3.5 h-3.5" /> Block Slot
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                    {[
-                      {
-                        day: 'Mon Sep 1',
-                        title: 'Styleframe Lookdev',
-                        time: '09:30 – 12:30',
-                        status: 'Finished',
-                        tone: 'bg-[#E7F5EE] border-[#2E7D5B]/25 text-[#2E7D5B]',
-                      },
-                      {
-                        day: 'Tue Sep 2',
-                        title: '3D Rigging & Dynamics',
-                        time: '10:00 – 13:00',
-                        status: 'Finished',
-                        tone: 'bg-[#E7F5EE] border-[#2E7D5B]/25 text-[#2E7D5B]',
-                      },
-                      {
-                        day: 'Wed Sep 3',
-                        title: 'Hero 3D Animation Pass',
-                        time: '09:30 – 12:30',
-                        status: 'Finished',
-                        tone: 'bg-[#E7F5EE] border-[#2E7D5B]/25 text-[#2E7D5B]',
-                      },
-                      {
-                        day: 'Thu Sep 4',
-                        title: 'Nike Sole Shader',
-                        time: '10:00 – 13:00',
-                        status: 'On Hold',
-                        tone: 'bg-[#FEF3D6] border-[#9A6B11]/25 text-[#9A6B11]',
-                      },
-                      {
-                        day: 'Fri Sep 5 (Today)',
-                        title: 'Final 4K Master Conform',
-                        time: '10:00 – 13:00',
-                        status: 'In Progress',
-                        tone: 'bg-[#E6F4FA] border-[#2B6E91]/25 text-[#2B6E91]',
-                      },
-                    ].map((col) => (
-                      <div key={col.day} className="rounded-2xl bg-[#FFF8EE] border border-[#8C6249]/15 p-3.5 space-y-2.5">
-                        <p className="font-mono text-[10px] font-bold uppercase text-[#8C6249]">{col.day}</p>
-                        <div className={`rounded-xl border p-3 space-y-1.5 ${col.tone}`}>
-                          <div className="flex items-center justify-between text-[10px] font-mono font-bold">
-                            <span>{col.time}</span>
-                          </div>
-                          <p className="text-xs font-bold text-[#2B2927] leading-snug">{col.title}</p>
-                          <div className="flex items-center justify-between pt-1">
-                            <span className="inline-flex items-center gap-1 text-[10px] text-[#2B2927]/60">
-                              <Folder className="w-3 h-3" /> Aurora
-                            </span>
-                            <span className="font-mono text-[9px] font-bold uppercase">{col.status}</span>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {activeScreen === 'mail' && (
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-                  <div className="md:col-span-5 space-y-2.5">
-                    <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#8C6249]">
-                      Priority-Sorted Inbox
-                    </p>
-                    {[
-                      {
-                        sender: 'Sarah Jenkins (Nike)',
-                        subject: 'Fall Campaign 4K Cutdown Timeline',
-                        tag: 'CRITICAL SLA',
-                        action: 'Dispatch QC Master',
-                        active: true,
-                      },
-                      {
-                        sender: 'Elena Rostova (Adobe)',
-                        subject: 'MAX 2026 8K Spatial Staging Check',
-                        tag: 'HIGH PRIORITY',
-                        action: 'View Deliverable',
-                        active: false,
-                      },
-                      {
-                        sender: 'Claire Vance (Apple)',
-                        subject: 'Dolby Vision HDR Peak Luma Specs',
-                        tag: 'CRITICAL SLA',
-                        action: 'Review Specs',
-                        active: false,
-                      },
-                    ].map((m) => (
-                      <div
-                        key={m.sender}
-                        className={`rounded-2xl p-4 border space-y-1.5 ${
-                          m.active
-                            ? 'bg-[#FFF8EE] border-[#B84A39]/40 shadow-sm'
-                            : 'bg-[#FFFDF9] border-[#8C6249]/15'
-                        }`}
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs font-bold text-[#2B2927]">{m.sender}</span>
-                          <span className="rounded-full bg-[#B84A39]/10 text-[#B84A39] px-2 py-0.5 font-mono text-[9px] font-bold">
-                            {m.tag}
-                          </span>
-                        </div>
-                        <p className="text-xs text-[#2B2927]/75">{m.subject}</p>
-                        <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-[#2B6E91]">
-                          <Zap className="w-3 h-3" /> {m.action}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="md:col-span-7 rounded-2xl bg-[#FFF8EE] border border-[#8C6249]/15 p-5 space-y-4">
-                    <div className="flex items-center justify-between flex-wrap gap-2">
-                      <span className="rounded-full bg-[#B84A39]/10 text-[#B84A39] px-2.5 py-0.5 font-mono text-[10px] font-bold">
-                        CRITICAL SLA • Project Aurora
-                      </span>
-                      <span className="font-mono text-[10px] text-[#8C6249]">Client Verified Channel</span>
-                    </div>
-                    <h4 className="font-display text-2xl font-extrabold uppercase text-[#2B2927]">
-                      Keynote Product Reveal Dolby Vision HDR Specs
-                    </h4>
-                    <div className="rounded-xl bg-[#FEF3D6] border border-[#F6C343]/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div>
-                        <p className="text-xs font-bold text-[#2B2927]">PO Action Required: Quality Audit Notes</p>
-                        <p className="text-[11px] text-[#2B2927]/75">
-                          Flagged with strict deadline SLA. Execute resolution directly without switching apps.
-                        </p>
-                      </div>
-                      <span className="rounded-lg bg-[#2B2927] text-[#FFF6E5] px-3.5 py-2 font-display text-xs font-bold uppercase tracking-wider shrink-0">
-                        Take Action Now →
-                      </span>
-                    </div>
-                    <p className="text-xs leading-relaxed text-[#2B2927]/80">
-                      &ldquo;Sharing the updated PQ / Rec.2020 color target curve for the upcoming product introduction video. Please ensure all specular highlights stay below 1,000 nits peak luma.&rdquo;
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {activeScreen === 'quick' && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {[
-                    {
-                      role: 'Production Member Context',
-                      desc: 'Fast updates to calendar blocks, instant task viewing, reschedule requests, and direct chat.',
-                      actions: [
-                        'Update Calendar Status',
-                        'View My Tasks',
-                        'Request Reschedule',
-                        'Teams Chat',
-                      ],
-                    },
-                    {
-                      role: 'Project Owner Context',
-                      desc: 'Immediate task assignment, direct artist calendar blocking, deliverables, and email triage.',
-                      actions: [
-                        'Assign Task',
-                        'Block Calendar',
-                        'Client Deliverables',
-                        'Client Email',
-                      ],
-                    },
-                  ].map((col) => (
-                    <div key={col.role} className="rounded-2xl bg-[#FFF8EE] border border-[#8C6249]/15 p-5 space-y-4">
-                      <div>
-                        <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#B84A39]">
-                          {col.role}
-                        </span>
-                        <p className="text-xs text-[#2B2927]/75 mt-1">{col.desc}</p>
-                      </div>
-                      <div className="grid grid-cols-2 gap-2.5">
-                        {col.actions.map((a) => (
-                          <div
-                            key={a}
-                            className="rounded-xl bg-[#FFFDF9] border border-[#8C6249]/15 px-3.5 py-3 text-xs font-bold text-[#2B2927] flex items-center gap-2 shadow-sm"
-                          >
-                            <Zap className="w-3.5 h-3.5 text-[#B84A39] shrink-0" />
-                            <span>{a}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {activeScreen === 'notifs' && (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="rounded-2xl bg-[#FFF8EE] border border-[#8C6249]/15 p-5 space-y-3">
-                    <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#2B6E91]">
-                      Production Member Receives
-                    </p>
-                    <div className="space-y-2.5 text-xs">
-                      <div className="rounded-xl bg-[#FFFDF9] border border-[#8C6249]/15 p-3.5">
-                        <p className="font-bold text-[#2B2927]">New Schedule Block: Project Aurora</p>
-                        <p className="text-[#2B2927]/70 mt-0.5">
-                          Shalin Ruth blocked your calendar for &ldquo;Motion Design &amp; Lookdev Pass&rdquo; (10:00 – 13:00).
-                        </p>
-                      </div>
-                      <div className="rounded-xl bg-[#FFFDF9] border border-[#8C6249]/15 p-3.5">
-                        <p className="font-bold text-[#2B2927]">New Task Assigned: Audio Mastering Pass</p>
-                        <p className="text-[#2B2927]/70 mt-0.5">
-                          Due Sep 14 • Linked directly to Deliverable #deliv-1.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="rounded-2xl bg-[#FFF8EE] border border-[#8C6249]/15 p-5 space-y-3">
-                    <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#2E7D5B]">
-                      Project Owner Receives
-                    </p>
-                    <div className="space-y-2.5 text-xs">
-                      <div className="rounded-xl bg-[#FFFDF9] border border-[#8C6249]/15 p-3.5 space-y-2">
-                        <p className="font-bold text-[#2B2927]">Production Block Finished: Project Aurora</p>
-                        <p className="text-[#2B2927]/70">
-                          Krishnakanth marked &ldquo;Broadcast Handoff&rdquo; as FINISHED. Ready to route to QC Inspector.
-                        </p>
-                        <span className="inline-flex items-center gap-1 rounded-md bg-[#2E7D5B] text-white px-2.5 py-1 font-mono text-[10px] font-bold">
-                          <ShieldCheck className="w-3 h-3" /> Assign to QC
-                        </span>
-                      </div>
-                      <div className="rounded-xl bg-[#FFFDF9] border border-[#8C6249]/15 p-3.5">
-                        <p className="font-bold text-[#9A6B11]">Block On Hold: Unclear Color LUT Specs</p>
-                        <p className="text-[#2B2927]/70 mt-0.5">
-                          Blocker escalated automatically with exact reason attached.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
+            <div className="w-full h-[680px] bg-white">
+              <iframe
+                src={LIVE_PROTOTYPE_URL}
+                title="Vertex FlowOps Live Interactive Prototype"
+                className="w-full h-full border-0"
+                loading="lazy"
+              />
             </div>
           </div>
         </section>
