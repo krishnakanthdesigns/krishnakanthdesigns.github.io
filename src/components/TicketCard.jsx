@@ -55,7 +55,7 @@ export default function TicketCard({
     <aside
       aria-label={`Station ticket for ${station.name}`}
       className={`fixed z-30 transition-opacity duration-300
-        bottom-20 left-4 right-4 md:left-auto md:right-6 md:bottom-auto md:top-6
+        bottom-[62px] left-3 right-3 md:left-auto md:right-6 md:bottom-auto md:top-6
         ${station.isAboutCard ? 'md:w-[355px]' : 'md:w-[272px]'}
         ${visible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
     >
@@ -75,7 +75,7 @@ export default function TicketCard({
             {/* Subtle Inner Slot Shadow Cast on Top of the Paper */}
             <div className="h-3 w-full bg-[#B84A39] shadow-[inset_0_3px_4px_rgba(0,0,0,0.3)]" />
 
-            <div className="px-6 py-5">
+            <div className="px-4 py-3.5 md:px-6 md:py-5 max-h-[34vh] md:max-h-none overflow-y-auto">
           {/* Station 01: Professional Summary & 4-Pillar Card */}
           {station.isAboutCard ? (
             <div className="space-y-3">

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { RotateCcw, Wifi, Battery, Signal } from 'lucide-react';
+import { ArrowLeft, RotateCcw, Wifi, Battery, Signal } from 'lucide-react';
 import { BottomNav } from './components/ui';
 import { RECIPES } from './data/recipes';
 import NotificationScreen from './screens/NotificationScreen';
@@ -101,16 +101,27 @@ export default function App() {
           : 'min-h-screen w-full bg-[#EFE8DC] flex flex-col items-center justify-center sm:py-6 sm:px-4'
       }
     >
-      {/* Portfolio Reviewer Bar (Desktop only, hidden when embedded inside phone mockup) */}
+      {/* Portfolio Reviewer Bar (visible in standalone mode, hidden when embedded inside phone mockup) */}
       {!isEmbed && (
-        <div className="hidden sm:flex items-center justify-between w-full max-w-[390px] mb-3 px-1">
-          <span className="text-xs font-semibold text-[#57534E]">
-            Smart Chef • Interactive Prototype
-          </span>
+        <div className="flex items-center justify-between w-full max-w-[390px] py-3 sm:py-0 sm:mb-3 px-4 sm:px-1">
+          <a
+            href="../index.html"
+            onClick={(e) => {
+              if (window.opener && !window.opener.closed) {
+                e.preventDefault();
+                window.close();
+              }
+            }}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FFF6E5] bg-[#1C1917] hover:bg-[#B84A39] px-3.5 py-1.5 rounded-full transition-colors shadow-sm"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" strokeWidth={2.2} />
+            <span>Back to Portfolio</span>
+          </a>
+
           <button
             type="button"
             onClick={handleRestart}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1C1917] bg-white/80 hover:bg-white px-3 py-1.5 rounded-full transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1C1917] bg-white/85 hover:bg-white px-3 py-1.5 rounded-full transition-colors cursor-pointer shadow-sm"
           >
             <RotateCcw className="w-3.5 h-3.5" strokeWidth={2} />
             Restart

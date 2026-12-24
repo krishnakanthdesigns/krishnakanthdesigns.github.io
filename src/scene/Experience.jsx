@@ -97,9 +97,16 @@ function IsometricCameraRig({ curve, scrollProgressRef, smoothProgressRef }) {
     const trainPos = curve.getPointAt(t);
 
     // Offset target slightly so island sits nicely centered between left headline & right ticket
-    const desiredTargetX = trainPos.x - 0.6 + mouseRef.current.x * 0.45;
-    const desiredTargetY = trainPos.y + 0.65 - mouseRef.current.y * 0.25;
-    const desiredTargetZ = trainPos.z - 1.2;
+    // On mobile (< 768px), center horizontally and shift slightly down so the 3D station sits
+    // cleanly in the open middle stage between the top headline and bottom ticket card.
+    const isMobile = size.width < 768;
+    const desiredTargetX = isMobile
+      ? trainPos.x + 0.1
+      : trainPos.x - 0.6 + mouseRef.current.x * 0.45;
+    const desiredTargetY = isMobile
+      ? trainPos.y - 0.55
+      : trainPos.y + 0.65 - mouseRef.current.y * 0.25;
+    const desiredTargetZ = isMobile ? trainPos.z - 0.4 : trainPos.z - 1.2;
 
     targetRef.current.x = THREE.MathUtils.damp(targetRef.current.x, desiredTargetX, 4.5, delta);
     targetRef.current.y = THREE.MathUtils.damp(targetRef.current.y, desiredTargetY, 4.5, delta);
@@ -115,7 +122,7 @@ function IsometricCameraRig({ curve, scrollProgressRef, smoothProgressRef }) {
     camera.lookAt(targetRef.current);
 
     // Responsive zoom: pull out on screens < 768px so islands fit cleanly
-    const targetZoom = size.width < 768 ? 34 : size.width < 1100 ? 48 : 60;
+    const targetZoom = size.width < 430 ? 28 : size.width < 768 ? 34 : size.width < 1100 ? 48 : 60;
     if (Math.abs(camera.zoom - targetZoom) > 0.1) {
       camera.zoom = THREE.MathUtils.damp(camera.zoom, targetZoom, 6, delta);
       camera.updateProjectionMatrix();
@@ -136,6 +143,14 @@ function IsometricCameraRig({ curve, scrollProgressRef, smoothProgressRef }) {
 function SceneContent({ scrollProgressRef }) {
   const curve = useMemo(() => createChennaiTrackCurve(), []);
   const smoothProgressRef = useRef(0);
+  const [stage2Ready, setStage2Ready] = React.useState(false);
+
+  // Progressive loading: render MAS + Train + Character immediately, then mount downstream
+  // stations & sky props right after first paint so initial startup feels instant!
+  useEffect(() => {
+    const timer = setTimeout(() => setStage2Ready(true), 450);
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <>
@@ -168,37 +183,41 @@ function SceneContent({ scrollProgressRef }) {
       {/* Continuous Elevated Clay & Wood Viaduct */}
       <TrackSpline curve={curve} />
 
-      {/* Floating Station Character Cameos (Vertex, Smart Chef, Showreel) */}
-      <TracksideBenches />
-
       {/* Moving Vintage Chennai EMU Train */}
       <Train curve={curve} smoothProgressRef={smoothProgressRef} />
 
       {/* Mini-Krishnakanth 3D Clay Character — Bottom-Left Corner Under KRISHNAKANTH */}
       <PilotCharacter position={[-11.45, 0.38, 12.15]} baseRotationY={0.78} targetHeight={5.4} />
 
-      {/* 6 Interconnected Floating Clay Stations */}
+      {/* Hero Station 00 loads immediately */}
       <MasStation />
-      <AboutDepot />
-      <VertexStation />
-      <SmartChefStation />
-      <ShowreelStation />
-      <TerminusStation />
 
-      {/* Sliced Clay Clouds, Balloons, Birds, Paper Planes & Mini Waterfall Islands from BG.png */}
-      <AmbientSkyProps />
+      {/* Downstream Stations & Ambient Props mount progressively after first paint */}
+      {stage2Ready && (
+        <>
+          <TracksideBenches />
+          <AboutDepot />
+          <VertexStation />
+          <SmartChefStation />
+          <ShowreelStation />
+          <TerminusStation />
+          <AmbientSkyProps />
+        </>
+      )}
     </>
   );
 }
 
 const Experience = React.memo(function Experience({ scrollProgressRef }) {
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+
   return (
     <div className="fixed inset-0 z-0 sky-backdrop">
       <Canvas
-        shadows
-        dpr={[1, 1.25]}
+        shadows={!isMobile}
+        dpr={isMobile ? 1 : [1, 1.25]}
         gl={{
-          antialias: true,
+          antialias: !isMobile,
           alpha: true,
           powerPreference: 'high-performance',
           toneMapping: THREE.ACESFilmicToneMapping,

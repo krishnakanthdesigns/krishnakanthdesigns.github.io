@@ -144,12 +144,11 @@ export default function SmartChefCaseStudy({ onClose, onOpenVertex }) {
             </div>
 
             <h1 className="font-display text-5xl sm:text-6xl md:text-7xl font-extrabold uppercase leading-[0.92] tracking-tight text-[#2B2927]">
-              Redesigning a{' '}
-              <span className="text-[#B84A39]">recipe app</span> for joy &amp; growth.
+              Redesigning a <span className="text-[#B84A39]">recipe app</span>
             </h1>
 
             <p className="text-base md:text-lg leading-relaxed text-[#2B2927]/80">
-              Enhancing user engagement, recipe discovery, and natural revenue for an established culinary app — without compromising the experience loyal cooks already love.
+              Enhancing user experience and business values without compromising the existing experience.
             </p>
 
             {/* Clean Metadata Strip */}
@@ -186,14 +185,14 @@ export default function SmartChefCaseStudy({ onClose, onOpenVertex }) {
           </div>
         </section>
 
-        {/* 01 // THE BRIEF & CORE CHALLENGE */}
+        {/* 01 // PROJECT OVERVIEW */}
         <section id="sc-brief" className="scroll-mt-24 space-y-8">
           <div className="max-w-3xl space-y-2">
             <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#B84A39]">
-              01 // The Brief
+              01 // Project Overview
             </p>
             <h2 className="font-display text-4xl md:text-5xl font-extrabold uppercase leading-tight text-[#2B2927]">
-              Grow revenue without <span className="text-[#8C6249]">breaking the kitchen flow.</span>
+              The Brief &amp; <span className="text-[#8C6249]">Core Challenge.</span>
             </h2>
           </div>
 
@@ -204,7 +203,7 @@ export default function SmartChefCaseStudy({ onClose, onOpenVertex }) {
                   THE CLIENT
                 </p>
                 <p className="text-sm md:text-base leading-relaxed text-[#2B2927]/80 mt-1.5">
-                  An established recipe platform with a loyal user base and a growing library spanning local and international cuisines.
+                  An established recipe platform already has a loyal user base and a growing library of recipes covering local and international cuisines.
                 </p>
               </div>
               <blockquote className="rounded-2xl bg-[#FFF8EE] border-l-4 border-[#B84A39] p-5 font-handwritten text-2xl text-[#2B2927] leading-snug">
@@ -217,23 +216,23 @@ export default function SmartChefCaseStudy({ onClose, onOpenVertex }) {
                 THE CORE CHALLENGE
               </p>
               <p className="font-display text-2xl md:text-3xl font-extrabold uppercase leading-tight">
-                How might we create new business opportunities within the recipe journey without frustrating users who already love the app?
+                How might I create new business opportunities within the recipe experience without frustrating the users who already love the product?
               </p>
               <p className="text-xs text-[#FFF6E5]/70">
-                Goal: Turn passive single-recipe visits into habitual discovery &amp; utility-first monetization.
+                Understand the business challenge while protecting the user experience.
               </p>
             </div>
           </div>
         </section>
 
-        {/* 02 // RESEARCH FINDINGS & OPPORTUNITIES */}
+        {/* 02 // WHAT I FOUND */}
         <section id="sc-findings" className="scroll-mt-24 space-y-8">
           <div className="max-w-3xl space-y-2">
             <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#B84A39]">
-              02 // Research &amp; Findings
+              02 // What I Found
             </p>
             <h2 className="font-display text-4xl md:text-5xl font-extrabold uppercase leading-tight text-[#2B2927]">
-              Three friction points across <span className="text-[#8C6249]">the cooking journey.</span>
+              Observations &amp; <span className="text-[#8C6249]">Opportunity Mapping.</span>
             </h2>
           </div>
 
@@ -242,29 +241,29 @@ export default function SmartChefCaseStudy({ onClose, onOpenVertex }) {
               {
                 num: '01',
                 icon: Heart,
-                title: 'Discovery Ends Too Early',
+                title: 'Discovery Flow',
                 observation:
-                  '70% of sessions are single-recipe views. Users grab one dish and exit, leaving low weekly retention.',
+                  '70% of sessions are single-recipe view sessions. Users achieve their immediate goal and exit, leaving a low weekly return rate.',
                 opportunity:
-                  'Give users an emotional, effortless reason to keep browsing via mood-based recommendations.',
+                  'Give users a relevant reason to keep exploring after initial intent by introducing personalized recommendations.',
               },
               {
                 num: '02',
                 icon: Search,
-                title: 'Library Causes Decision Fatigue',
+                title: 'Filtering System',
                 observation:
-                  'With hundreds of cuisines, users struggle to filter by what they actually have in their fridge or time available.',
+                  'Users find it hard to filter recipes based on real needs. An overwhelming number of recipes leads to decision fatigue.',
                 opportunity:
-                  'Introduce a Smart Chef companion that suggests recipes from existing fridge ingredients.',
+                  'Make discovery easier and more personal. Offer smarter filters and context-aware suggestions.',
               },
               {
                 num: '03',
                 icon: ShoppingBag,
-                title: 'Ads Break the Cooking Flow',
+                title: 'Monetization Strategy',
                 observation:
-                  'Users leave the app to order missing ingredients on grocery apps, while banner ads interrupt cooking.',
+                  'Users need ingredients right after choosing a recipe, forcing them to switch to grocery apps. Static ads break cooking flows.',
                 opportunity:
-                  'Offer one-tap 10-minute grocery delivery (Zepto) right at the moment ingredients are checked.',
+                  'Connect with users at the moment they have a real need by offering seamless, in-context ingredient delivery.',
               },
             ].map((f) => (
               <article
@@ -316,22 +315,22 @@ export default function SmartChefCaseStudy({ onClose, onOpenVertex }) {
           <div className="rounded-3xl bg-[#FFFDF9] border border-[#8C6249]/20 p-6 md:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-5 space-y-4">
               <span className="inline-block rounded-full bg-[#B84A39]/10 text-[#B84A39] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest">
-                Solution 01 // Increase Engagement
+                Solution 01 // Mood-Based Recommendations
               </span>
               <h3 className="font-display text-3xl md:text-4xl font-extrabold uppercase text-[#2B2927]">
-                Mood-Based Recipe Discovery
+                Increase Engagement
               </h3>
               <p className="text-sm leading-relaxed text-[#2B2927]/75">
-                Instead of forcing tired users to think of dish names, emotional mood filters let them tap how they feel and immediately receive curated comfort, quick, or celebratory feeds.
+                To increase browsing time, I introduced emotional mood-based filters on the app. Instead of having to think of recipes, users can simply select how they feel.
               </p>
               <ul className="space-y-2 text-sm text-[#2B2927]/85">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#2E7D5B] mt-0.5 shrink-0" />
-                  <span>Tap a mood pill to surface tailored recipes in 1 second</span>
+                  <span>Users can just say how they feel and let the app give them recipes based on their mood</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#2E7D5B] mt-0.5 shrink-0" />
-                  <span>Contextual nudges give users a natural reason to return</span>
+                  <span>Notifications to make them feel they have a reason to come back</span>
                 </li>
               </ul>
             </div>
@@ -360,26 +359,26 @@ export default function SmartChefCaseStudy({ onClose, onOpenVertex }) {
             </div>
             <div className="lg:col-span-6 order-1 lg:order-2 space-y-4">
               <span className="inline-block rounded-full bg-[#F6C343]/30 text-[#9A6B11] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest">
-                Solution 02 // Improve Discovery
+                Solution 02 // Smarter Filters + Contextual Suggestions
               </span>
               <h3 className="font-display text-3xl md:text-4xl font-extrabold uppercase text-[#2B2927]">
-                Smart Chef AI Companion
+                Improve Discovery
               </h3>
               <p className="text-sm leading-relaxed text-[#2B2927]/75">
-                A friendly kitchen assistant that turns whatever is already in your fridge into cookable recipes — reducing decision fatigue and food waste.
+                I designed the &ldquo;Smart Chef&rdquo; companion system to help users find recipes based on what they already have at home, avoiding decision fatigue and reducing food waste.
               </p>
               <ul className="space-y-2.5 text-sm text-[#2B2927]/85">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#2E7D5B] mt-0.5 shrink-0" />
-                  <span><strong>Fridge Assistant:</strong> Match recipes to ingredients you already own.</span>
+                  <span><strong>Fridge Assistant:</strong> Input the ingredients you currently have in your fridge and get matching recipes instantly.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#2E7D5B] mt-0.5 shrink-0" />
-                  <span><strong>Hands-Free Voice Mode:</strong> &ldquo;Tap to Read&rdquo; steps aloud while cooking.</span>
+                  <span><strong>Voice Assistant:</strong> Hands-free cooking assistant (&ldquo;Tap to Read&rdquo;) to read out recipe steps while in the kitchen.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#2E7D5B] mt-0.5 shrink-0" />
-                  <span><strong>Smart Servings:</strong> Auto-scales ingredient weights for any crowd size.</span>
+                  <span><strong>Smart Servings:</strong> Dynamically recalculate ingredient quantities and weights depending on serving count.</span>
                 </li>
               </ul>
             </div>
@@ -389,26 +388,26 @@ export default function SmartChefCaseStudy({ onClose, onOpenVertex }) {
           <div className="rounded-3xl bg-[#FFFDF9] border border-[#8C6249]/20 p-6 md:p-10 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 space-y-4">
               <span className="inline-block rounded-full bg-[#2E7D5B]/15 text-[#2E7D5B] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-widest">
-                Solution 03 // Natural Revenue
+                Solution 03 // Grocery Delivery Partnership (Zepto Integration)
               </span>
               <h3 className="font-display text-3xl md:text-4xl font-extrabold uppercase text-[#2B2927]">
-                One-Tap Zepto Grocery Delivery
+                Create Natural Revenue
               </h3>
               <p className="text-sm leading-relaxed text-[#2B2927]/75">
-                Instead of intrusive banner ads, we turned missing ingredients into a utility: check off what you have and order the rest in 10 minutes via Zepto.
+                Instead of placing intrusive banner ads, I introduced a context-aware utility feature: single-click ingredient purchase via Zepto 10-minute grocery delivery.
               </p>
               <ul className="space-y-2.5 text-sm text-[#2B2927]/85">
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#2E7D5B] mt-0.5 shrink-0" />
-                  <span><strong>Ingredient Checklist:</strong> Tick off pantry items to isolate what&apos;s missing.</span>
+                  <span><strong>Checklist System:</strong> Users tick off ingredients they already have, leaving only the missing items.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#2E7D5B] mt-0.5 shrink-0" />
-                  <span><strong>10-Minute Checkout:</strong> Missing items auto-bundle into a 1-tap Zepto cart.</span>
+                  <span><strong>One-Tap Zepto Delivery:</strong> Missing ingredients are automatically compiled and can be ordered to arrive in 10 minutes.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#2E7D5B] mt-0.5 shrink-0" />
-                  <span><strong>Win-Win Monetization:</strong> Feels helpful to cooks while driving affiliate revenue.</span>
+                  <span><strong>Seamless Integration:</strong> Enhances the user experience while generating a stable affiliate revenue stream.</span>
                 </li>
               </ul>
             </div>
@@ -521,10 +520,10 @@ export default function SmartChefCaseStudy({ onClose, onOpenVertex }) {
               </div>
               <ul className="space-y-2.5 text-sm text-[#2B2927]/85">
                 {[
-                  'A calmer, more useful end-to-end cooking journey',
-                  'Relevant recipes matched to mood and fridge contents',
-                  'Hands-free voice guidance while cooking',
-                  'Zero friction between choosing a recipe and getting ingredients',
+                  'A more useful cooking journey',
+                  'More relevant recipes to discover',
+                  'More reasons to stay engaged',
+                  'Less effort between choosing a recipe and actually cooking it',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-[#B84A39] mt-0.5 shrink-0" />
@@ -540,10 +539,10 @@ export default function SmartChefCaseStudy({ onClose, onOpenVertex }) {
               </div>
               <ul className="space-y-2.5 text-sm text-[#2B2927]/85">
                 {[
-                  'Higher session depth and repeat weekly engagement',
-                  'Deeper discovery across the existing recipe library',
-                  'Natural, utility-driven monetization via Zepto partnerships',
-                  'Zero trust erosion from disruptive ad placements',
+                  'More valuable user interactions',
+                  'Higher opportunities for repeat engagement',
+                  'More recipe discovery and content consumption',
+                  'A natural path to monetization through grocery partnerships',
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-[#2E7D5B] mt-0.5 shrink-0" />
@@ -562,8 +561,8 @@ export default function SmartChefCaseStudy({ onClose, onOpenVertex }) {
               className="w-12 h-12 mx-auto object-contain"
             />
             <blockquote className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase leading-tight max-w-3xl mx-auto">
-              &ldquo;By improving the moments around cooking, the product creates real value for users{' '}
-              <span className="text-[#F6C343]">without compromising the experience for monetization.</span>&rdquo;
+              &ldquo;By improving the moments around cooking, the product can create more value for users{' '}
+              <span className="text-[#F6C343]">without compromising the experience for the sake of monetization.</span>&rdquo;
             </blockquote>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-2">

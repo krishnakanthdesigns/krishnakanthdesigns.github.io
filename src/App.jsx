@@ -52,7 +52,7 @@ export default function App() {
     const safetyTimer = setTimeout(() => {
       setIsLoading(false);
       setTicketReady(true);
-    }, 6500);
+    }, 2400);
     return () => clearTimeout(safetyTimer);
   }, []);
 
@@ -202,8 +202,8 @@ export default function App() {
         <div className="hidden md:block w-28" aria-hidden="true" />
       </header>
 
-      {/* Giant Left-Side Editorial Background Typography — Staggered Blurry Letter Fade-In/Out for All Stations */}
-      <div className="fixed left-5 md:left-12 top-20 md:top-[22%] z-10 pointer-events-none select-none max-w-[65vw] md:max-w-[44vw]">
+      {/* Giant Left-Side Editorial Background Typography — Staggered Letter Fade-In/Out for All Stations */}
+      <div className="fixed left-4 sm:left-5 md:left-12 top-14 sm:top-16 md:top-[22%] z-10 pointer-events-none select-none max-w-[90vw] md:max-w-[44vw]">
         {PORTFOLIO_DATA.stations.map((stn) => {
           const isVisible =
             stn.id === 'mas'
@@ -213,12 +213,12 @@ export default function App() {
           return (
             <div
               key={stn.id}
-              className="absolute left-0 top-0 w-max max-w-[65vw] md:max-w-[44vw]"
+              className="absolute left-0 top-0 w-max max-w-[90vw] md:max-w-[44vw]"
               aria-hidden={!isVisible}
             >
               <h2
                 aria-label={stn.headline}
-                className="font-display text-5xl sm:text-7xl md:text-[6.2rem] font-extrabold uppercase leading-[0.9] tracking-tight text-[#2B2927] drop-shadow-[0_2px_12px_rgba(255,246,229,0.5)] flex flex-wrap"
+                className="font-display text-4xl sm:text-6xl md:text-[6.2rem] font-extrabold uppercase leading-[0.92] tracking-tight text-[#2B2927] drop-shadow-[0_2px_12px_rgba(255,246,229,0.5)] flex flex-wrap"
               >
                 {stn.headline.split('').map((char, idx) => (
                   <span
@@ -251,8 +251,8 @@ export default function App() {
         })}
       </div>
 
-      {/* Orchestrated Frosted Glass Handwritten Note — Synced with Each Station's Heading Fade-In / Fade-Out */}
-      <div className="fixed left-5 md:left-12 top-[48%] md:top-[50%] -translate-y-1/2 z-20 pointer-events-none select-none">
+      {/* Orchestrated Frosted Glass Handwritten Note — Desktop only so Mobile 3D World has full breathing room */}
+      <div className="hidden md:block fixed left-5 md:left-12 top-[48%] md:top-[50%] -translate-y-1/2 z-20 pointer-events-none select-none">
         {PORTFOLIO_DATA.stations.map((stn) => {
           const notesByStation = {
             depot: 'Hey Hi, have an overview of what I can do',

@@ -82,9 +82,13 @@ export default function NotificationScreen({ onOpenApp }) {
         </div>
       </div>
 
-      <p className="relative z-10 mt-auto text-xs font-medium text-[#FFFBF5]/85">
-        Tap a notification to open Smart Chef
-      </p>
+      <button
+        type="button"
+        onClick={onOpenApp}
+        className="relative z-10 mt-auto inline-flex items-center gap-2 rounded-full bg-[#FFFBF5]/90 hover:bg-[#FFFBF5] text-[#1C1917] px-5 py-2.5 text-xs font-bold shadow-lg transition-transform active:scale-95 cursor-pointer"
+      >
+        <span>Open Smart Chef →</span>
+      </button>
     </motion.div>
   );
 }
