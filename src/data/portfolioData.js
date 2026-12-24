@@ -93,7 +93,7 @@ export const PORTFOLIO_DATA = {
       subtitle: 'UX/UI • ENTERPRISE OPS',
       thumbnail: './assets/vertex/thumbnail.png',
       caseStudyUrl:
-        'https://kanthkrish2415-netizen.github.io/krishnakanthportfolioworks/vertex-case-study/index.html',
+        'https://krishnakanthdesigns.github.io/krishnakanthportfolioworks/vertex-case-study/index.html',
       description:
         'Unifying fragmented enterprise workflows across Microsoft Teams, Outlook, and Smartsheet into a single calm operational hub.',
       ticket: {
@@ -105,7 +105,7 @@ export const PORTFOLIO_DATA = {
         bottomValue: 'UX/UI',
         ctaLabel: 'EXPLORE CASE STUDY →',
         ctaAction: 'external',
-        url: 'https://kanthkrish2415-netizen.github.io/krishnakanthportfolioworks/vertex-case-study/index.html',
+        url: 'https://krishnakanthdesigns.github.io/krishnakanthportfolioworks/vertex-case-study/index.html',
       },
     },
     {
@@ -121,7 +121,7 @@ export const PORTFOLIO_DATA = {
       subtitle: 'UX/UI • CULINARY APP',
       thumbnail: './assets/food-app/thumbnail.png',
       caseStudyUrl:
-        'https://kanthkrish2415-netizen.github.io/krishnakanthportfolioworks/smart-chef-case-study/index.html',
+        'https://krishnakanthdesigns.github.io/krishnakanthportfolioworks/smart-chef-case-study/index.html',
       description:
         'An AI-assisted culinary companion guiding home cooks from brief to plate with effortless step-by-step recipes and smart pantry matching.',
       ticket: {
@@ -133,7 +133,7 @@ export const PORTFOLIO_DATA = {
         bottomValue: 'LEAD DESIGNER',
         ctaLabel: 'EXPLORE CASE STUDY →',
         ctaAction: 'external',
-        url: 'https://kanthkrish2415-netizen.github.io/krishnakanthportfolioworks/smart-chef-case-study/index.html',
+        url: 'https://krishnakanthdesigns.github.io/krishnakanthportfolioworks/smart-chef-case-study/index.html',
       },
     },
     {

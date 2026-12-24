@@ -24,7 +24,7 @@ import {
 } from 'lucide-react';
 
 const LIVE_PROTOTYPE_URL =
-  'https://kanthkrish2415-netizen.github.io/krishnakanthportfolioworks/vertex-case-study/prototype/index.html';
+  'https://krishnakanthdesigns.github.io/krishnakanthportfolioworks/vertex-case-study/prototype/index.html';
 
 export default function VertexCaseStudy({ onClose, onOpenSmartChef }) {
   const scrollContainerRef = useRef(null);
