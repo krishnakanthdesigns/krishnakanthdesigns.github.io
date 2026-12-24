@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { useProgress } from '@react-three/drei';
+import { Volume2, VolumeX } from 'lucide-react';
 import Lenis from 'lenis';
+import { announceStation, stopAnnouncement } from './utils/stationAnnouncer.js';
 import Experience from './scene/Experience.jsx';
 import TicketCard from './components/TicketCard.jsx';
 import RouteBar from './components/RouteBar.jsx';
@@ -23,11 +25,14 @@ function getActiveStationIndex(progress) {
 export default function App() {
   const { active: assetsLoading, progress: loadProgress } = useProgress();
   const [isLoading, setIsLoading] = useState(true);
+  const [readyToBoard, setReadyToBoard] = useState(false);
   const [ticketReady, setTicketReady] = useState(false);
   const [classicMode, setClassicMode] = useState(false);
   const [showreelOpen, setShowreelOpen] = useState(false);
   const [activeCaseStudy, setActiveCaseStudy] = useState(null);
+  const [soundEnabled, setSoundEnabled] = useState(true);
   const [activeStationIdx, setActiveStationIdx] = useState(0);
+  const lastAnnouncedRef = useRef(null);
   const [uiProgress, setUiProgress] = useState(0);
   const [isScrolling, setIsScrolling] = useState(false);
 
@@ -36,25 +41,41 @@ export default function App() {
   const lenisRef = useRef(null);
   const scrollStopTimerRef = useRef(null);
 
-  // Real asset-aware preloader: snappy fade-out as soon as opening assets are ready (950ms max cap)
+  // Always start at Chennai Central (top of page) on every fresh load / refresh
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+    scrollProgressRef.current = 0;
+    setUiProgress(0);
+    setActiveStationIdx(0);
+  }, []);
+
+  // Show "Board the Train" button as soon as opening assets are ready (950ms max cap)
   useEffect(() => {
     if (!assetsLoading && loadProgress >= 99) {
-      const doneTimer = setTimeout(() => setIsLoading(false), 150);
-      const ticketTimer = setTimeout(() => setTicketReady(true), 450);
-      return () => {
-        clearTimeout(doneTimer);
-        clearTimeout(ticketTimer);
-      };
+      const t = setTimeout(() => setReadyToBoard(true), 150);
+      return () => clearTimeout(t);
     }
   }, [assetsLoading, loadProgress]);
 
   useEffect(() => {
-    const safetyTimer = setTimeout(() => {
-      setIsLoading(false);
-      setTicketReady(true);
-    }, 950);
+    const safetyTimer = setTimeout(() => setReadyToBoard(true), 950);
     return () => clearTimeout(safetyTimer);
   }, []);
+
+  const handleBoardTrain = (withSound = true) => {
+    setSoundEnabled(withSound);
+    setIsLoading(false);
+    setTimeout(() => setTicketReady(true), 450);
+    if (withSound) {
+      lastAnnouncedRef.current = 'mas';
+      announceStation('mas');
+    } else {
+      stopAnnouncement();
+    }
+  };
 
   // Initialize Lenis smooth scroll when in 3D mode
   useEffect(() => {
@@ -135,6 +156,26 @@ export default function App() {
     uiProgress >= activeStation.zone[0] &&
     uiProgress <= activeStation.zone[1];
 
+  // Play warm metro chime + voice announcement when arriving at a new station (when Audio Guide is on)
+  useEffect(() => {
+    if (isLoading || !soundEnabled || activeCaseStudy || showreelOpen) return;
+    if (inStationZone && lastAnnouncedRef.current !== activeStation.id) {
+      lastAnnouncedRef.current = activeStation.id;
+      announceStation(activeStation.id);
+    }
+  }, [isLoading, soundEnabled, inStationZone, activeStation.id, activeCaseStudy, showreelOpen]);
+
+  const handleToggleSound = () => {
+    setSoundEnabled((prev) => {
+      const next = !prev;
+      if (!next) {
+        stopAnnouncement();
+        lastAnnouncedRef.current = null;
+      }
+      return next;
+    });
+  };
+
   return (
     <div className="relative w-full">
       {/* Minimal Cream Preloader with Tiny Animated Train Progress Bar */}
@@ -149,15 +190,35 @@ export default function App() {
         <h1 className="font-display text-4xl md:text-5xl font-extrabold tracking-tight uppercase text-[#2B2927]">
           KRISHNAKANTH
         </h1>
-        <div className="mt-6 w-60 h-2.5 rounded-full bg-[#8C6249]/20 overflow-hidden relative">
-          <div
-            className="h-full rounded-full bg-[#B84A39] transition-all duration-300 ease-out"
-            style={{ width: `${Math.max(12, Math.round(loadProgress))}%` }}
-          />
-        </div>
-        <p className="mt-3 font-mono text-[11px] font-bold tracking-[0.18em] text-[#8C6249] uppercase">
-          LOADING 3D WORLD • {Math.round(loadProgress)}%
-        </p>
+        {!readyToBoard ? (
+          <>
+            <div className="mt-6 w-60 h-2.5 rounded-full bg-[#8C6249]/20 overflow-hidden relative">
+              <div
+                className="h-full rounded-full bg-[#B84A39] transition-all duration-300 ease-out"
+                style={{ width: `${Math.max(12, Math.round(loadProgress))}%` }}
+              />
+            </div>
+            <p className="mt-3 font-mono text-[11px] font-bold tracking-[0.18em] text-[#8C6249] uppercase">
+              LOADING 3D WORLD • {Math.round(loadProgress)}%
+            </p>
+          </>
+        ) : (
+          <div className="mt-7 flex flex-col items-center gap-3">
+            <button
+              onClick={() => handleBoardTrain(true)}
+              className="inline-flex items-center gap-2.5 rounded-full bg-[#F6C343] hover:bg-[#eab32b] active:translate-y-0.5 text-[#2B2927] border-2 border-[#2B2927] px-7 py-3 font-display text-base md:text-lg font-extrabold uppercase tracking-wider shadow-[0_4px_0_#2B2927] transition-all cursor-pointer"
+            >
+              <Volume2 className="w-4 h-4 text-[#B84A39]" />
+              <span>Board the Train →</span>
+            </button>
+            <button
+              onClick={() => handleBoardTrain(false)}
+              className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#8C6249] hover:text-[#2B2927] transition-colors cursor-pointer"
+            >
+              Enter without sound
+            </button>
+          </div>
+        )}
       </div>
 
       {/* 3D Isometric Clay Experience Canvas */}
@@ -299,6 +360,24 @@ export default function App() {
         onOpenShowreel={() => setShowreelOpen(true)}
         onOpenCaseStudy={(id) => setActiveCaseStudy(id)}
       />
+
+      {/* Fixed Bottom-Right Audio Guide Toggle (Clearly Visible & Inviting) */}
+      <button
+        onClick={handleToggleSound}
+        aria-label={soundEnabled ? 'Mute station voice guide' : 'Turn on station voice guide'}
+        className={`fixed z-30 bottom-[18px] right-4 md:bottom-16 md:right-6 inline-flex items-center gap-2 rounded-full px-4 py-2 font-display text-xs md:text-sm font-extrabold uppercase tracking-wider transition-all border-2 shadow-lg ${
+          soundEnabled
+            ? 'bg-[#B84A39] text-[#FFF6E5] border-[#2B2927] shadow-[0_4px_0_#2B2927]'
+            : 'bg-[#FFFDF9] text-[#2B2927] border-[#8C6249]/30 hover:border-[#B84A39] hover:-translate-y-0.5'
+        }`}
+      >
+        {soundEnabled ? (
+          <Volume2 className="w-4 h-4 text-[#F6C343]" />
+        ) : (
+          <VolumeX className="w-4 h-4 text-[#B84A39]" />
+        )}
+        <span>{soundEnabled ? 'Sound On' : 'Audio Guide'}</span>
+      </button>
 
       {/* Fixed Bottom 6-Node Route Progress Bar */}
       <RouteBar
