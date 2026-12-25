@@ -141,8 +141,8 @@ export function playTicketPrintSound(delayMs = 550) {
 
   const gain = ctx.createGain();
   gain.gain.setValueAtTime(0.0001, t0);
-  gain.gain.linearRampToValueAtTime(0.075, t0 + 0.05);
-  gain.gain.setValueAtTime(0.075, t0 + dur - 0.08);
+  gain.gain.linearRampToValueAtTime(0.18, t0 + 0.05);
+  gain.gain.setValueAtTime(0.18, t0 + dur - 0.08);
   gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
 
   noise.connect(filter);
