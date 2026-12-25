@@ -163,18 +163,24 @@ export default function App() {
 
   return (
     <div className="relative w-full">
-      {/* Minimal Cream Preloader with Tiny Animated Train Progress Bar */}
+      {/* Minimal Editorial Welcome Screen */}
       <div
-        className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#FFF6E5] transition-opacity duration-700 ${
+        className={`fixed inset-0 z-50 flex flex-col items-center justify-center px-6 text-center bg-[#FFF6E5] transition-opacity duration-700 ${
           isLoading ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
         <p className="font-mono text-[11px] font-bold tracking-[0.22em] text-[#B84A39] uppercase mb-2">
-          DEPARTING CHENNAI CENTRAL (MAS)
+          INTERACTIVE 3D DESIGN PORTFOLIO
         </p>
-        <h1 className="font-display text-4xl md:text-5xl font-extrabold tracking-tight uppercase text-[#2B2927]">
+        <h1 className="font-display text-5xl md:text-6xl font-extrabold tracking-tight uppercase text-[#2B2927]">
           KRISHNAKANTH
         </h1>
+        <p className="mt-1.5 font-mono text-xs font-bold tracking-[0.16em] text-[#8C6249] uppercase">
+          UX/UI • 3D MOTION • VISUAL DESIGNER
+        </p>
+        <p className="mt-4 max-w-md text-sm text-[#2B2927]/75 leading-relaxed">
+          Take a short interactive train ride from Chennai Central to explore my UX/UI case studies, motion reels, and AI experiments.
+        </p>
         <div className="mt-7 flex flex-col items-center gap-3">
           <button
             onClick={() => handleBoardTrain(true)}
