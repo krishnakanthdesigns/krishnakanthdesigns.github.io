@@ -136,13 +136,13 @@ export function playTicketPrintSound(delayMs = 550) {
 
   const filter = ctx.createBiquadFilter();
   filter.type = 'bandpass';
-  filter.frequency.setValueAtTime(3600, t0);
-  filter.Q.setValueAtTime(1.4, t0);
+  filter.frequency.setValueAtTime(2400, t0);
+  filter.Q.setValueAtTime(1.2, t0);
 
   const gain = ctx.createGain();
   gain.gain.setValueAtTime(0.0001, t0);
-  gain.gain.linearRampToValueAtTime(0.02, t0 + 0.05);
-  gain.gain.setValueAtTime(0.02, t0 + dur - 0.08);
+  gain.gain.linearRampToValueAtTime(0.075, t0 + 0.05);
+  gain.gain.setValueAtTime(0.075, t0 + dur - 0.08);
   gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
 
   noise.connect(filter);
