@@ -235,20 +235,16 @@ export default function StationIsland({
     if (!islandGroupRef.current) return;
     const t = state.clock.elapsedTime;
     const baseFloatY = disableFloat ? 0 : Math.sin(t * 1.15 + floatPhase) * 0.08;
-    const targetY = baseFloatY + (!disableHover && hovered ? 0.14 : 0);
-    const targetScale = !disableHover && hovered ? 1.035 : 1.0;
 
     islandGroupRef.current.position.y = THREE.MathUtils.damp(
       islandGroupRef.current.position.y,
-      targetY,
+      baseFloatY,
       5,
       delta
     );
     islandGroupRef.current.rotation.z = disableFloat
       ? 0
       : Math.sin(t * 0.7 + floatPhase) * 0.012;
-    const s = THREE.MathUtils.damp(islandGroupRef.current.scale.x, targetScale, 6, delta);
-    islandGroupRef.current.scale.setScalar(s);
   });
 
   const { topGeo, midGeo, baseGeo } = useMemo(() => {
@@ -264,20 +260,7 @@ export default function StationIsland({
 
   return (
     <group position={position}>
-      <group
-        ref={islandGroupRef}
-        onPointerOver={(e) => {
-          if (disableHover) return;
-          e.stopPropagation();
-          setHovered(true);
-          document.body.style.cursor = 'pointer';
-        }}
-        onPointerOut={() => {
-          if (disableHover) return;
-          setHovered(false);
-          document.body.style.cursor = 'auto';
-        }}
-      >
+      <group ref={islandGroupRef}>
         {imagePath ? (
           <IsometricSprite
             imagePath={imagePath}

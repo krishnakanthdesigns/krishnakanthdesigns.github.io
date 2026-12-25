@@ -116,7 +116,7 @@ export default function SmartChefCaseStudy({ onClose, onOpenVertex }) {
           <a
             href={LIVE_PROTOTYPE_URL}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="opener"
             className="inline-flex items-center gap-1.5 rounded-full bg-[#F6C343] hover:bg-[#eab32b] text-[#2B2927] px-4 py-2 font-display text-xs md:text-sm font-extrabold uppercase tracking-wider transition-colors shadow-sm"
           >
             <span>Live Prototype</span>
@@ -435,7 +435,7 @@ export default function SmartChefCaseStudy({ onClose, onOpenVertex }) {
             <a
               href={LIVE_PROTOTYPE_URL}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="opener"
               className="inline-flex items-center gap-2 rounded-full bg-[#2B2927] hover:bg-[#B84A39] text-[#FFF6E5] px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wider transition-colors self-start"
             >
               <span>Open Full-Screen</span>
@@ -499,7 +499,7 @@ export default function SmartChefCaseStudy({ onClose, onOpenVertex }) {
                 <a
                   href={LIVE_PROTOTYPE_URL}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="opener"
                   className="inline-flex items-center gap-2 rounded-full bg-[#F6C343] hover:bg-[#eab32b] text-[#2B2927] px-6 py-3 font-display text-sm font-extrabold uppercase tracking-wider transition-colors shadow-sm"
                 >
                   <span>Launch Live Prototype</span>
@@ -568,7 +568,7 @@ export default function SmartChefCaseStudy({ onClose, onOpenVertex }) {
               <a
                 href={LIVE_PROTOTYPE_URL}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="opener"
                 className="inline-flex items-center gap-2 rounded-full bg-[#F6C343] hover:bg-[#eab32b] text-[#2B2927] px-6 py-3 font-display text-sm font-extrabold uppercase tracking-wider transition-colors"
               >
                 <span>Launch Interactive Prototype</span>

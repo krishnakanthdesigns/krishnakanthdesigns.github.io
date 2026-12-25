@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import bgSheetImg from '../../images/BG.png';
 import customHill1Img from '../../images/Gemini_Generated_Image_6y0sd16y0sd16y0s.png';
 import customHill2Img from '../../images/Gemini_Generated_Image_tn1d58tn1d58tn1d.png';
+import hdBalloonImg from '../../images/Gemini_Generated_Image_fd0e6af5fb140445.png';
 import { IsometricSprite } from './StationIsland.jsx';
 
 /**
@@ -29,7 +30,6 @@ const PLACEMENTS = [
   // Around Station 00 (Chennai Central)
   { sprite: 'cloudBig1', pos: [-14.5, 6.2, -10.5], width: 5.4, driftX: 0.6, speed: 0.25 },
   { sprite: 'birds1', pos: [5.5, 6.8, -9.0], width: 3.0, driftX: 0.9, speed: 0.45 },
-  { sprite: 'balloon1', pos: [11.5, 5.4, -3.5], width: 2.65, driftY: 0.35, speed: 0.55 },
 
   // Around Station 01 (Pilot Depot)
   { sprite: 'paperPlane', pos: [4.5, 6.2, -19.5], width: 4.2, driftX: 0.8, speed: 0.38 },
@@ -41,7 +41,6 @@ const PLACEMENTS = [
 
   // Around Station 03 (Smart Chef)
   { sprite: 'cloudBig1', pos: [26.8, 6.6, -61.5], width: 5.2, driftX: -0.55, speed: 0.24 },
-  { sprite: 'balloon1', pos: [2.5, 6.2, -58.5], width: 2.7, driftY: 0.32, speed: 0.52 },
 
   // Around Station 04 (Showreel) — paper plane replaced by custom treehouse hill below
   { sprite: 'cloudBig2', pos: [11.5, 6.8, -81.5], width: 5.0, driftX: -0.5, speed: 0.23 },
@@ -49,8 +48,95 @@ const PLACEMENTS = [
 
   // Around Station 05 (Terminus)
   { sprite: 'cloudBig1', pos: [-37.5, 6.5, -116.5], width: 5.4, driftX: 0.5, speed: 0.22 },
-  { sprite: 'balloon1', pos: [-32.5, 5.8, -99.5], width: 2.75, driftY: 0.35, speed: 0.5 },
 ];
+
+const HD_BALLOONS = [
+  { pos: [11.5, 5.4, -3.5], width: 3.2, driftY: 0.35, speed: 0.55 },
+  { pos: [2.5, 6.2, -58.5], width: 3.3, driftY: 0.32, speed: 0.52 },
+  { pos: [-32.5, 5.8, -99.5], width: 3.4, driftY: 0.35, speed: 0.5 },
+];
+
+function FloatingHdBalloon({ item, idx }) {
+  const ref = useRef();
+  const [texData, setTexData] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      if (cancelled) return;
+      const MAX_DIM = 768;
+      const scale = Math.min(1, MAX_DIM / Math.max(img.width, img.height));
+      const w = Math.max(1, Math.round(img.width * scale));
+      const h = Math.max(1, Math.round(img.height * scale));
+
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, w, h);
+
+      const imgData = ctx.getImageData(0, 0, w, h);
+      const data = imgData.data;
+
+      // Sample exact corner cream background color (0,0) and remove all matching background pixels cleanly
+      const bgR = data[0];
+      const bgG = data[1];
+      const bgB = data[2];
+
+      for (let i = 0; i < data.length; i += 4) {
+        const dr = data[i] - bgR;
+        const dg = data[i + 1] - bgG;
+        const db = data[i + 2] - bgB;
+        const dist = Math.sqrt(dr * dr + dg * dg + db * db);
+
+        if (dist < 22) {
+          data[i + 3] = 0;
+        } else if (dist < 42) {
+          data[i + 3] = Math.round(((dist - 22) / 20) * 255);
+        }
+      }
+      ctx.putImageData(imgData, 0, 0);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      tex.needsUpdate = true;
+      setTexData({ tex, aspect: w / h });
+    };
+    img.src = hdBalloonImg;
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useFrame((state) => {
+    if (!ref.current) return;
+    const t = state.clock.elapsedTime;
+    ref.current.position.y = item.pos[1] + Math.sin(t * item.speed + idx * 1.7) * item.driftY;
+  });
+
+  if (!texData) return null;
+
+  return (
+    <group ref={ref} position={item.pos}>
+      <Billboard follow>
+        <mesh>
+          <planeGeometry args={[item.width, item.width / texData.aspect]} />
+          <meshBasicMaterial
+            map={texData.tex}
+            transparent
+            alphaTest={0.04}
+            toneMapped={false}
+            depthWrite={false}
+            side={THREE.DoubleSide}
+          />
+        </mesh>
+      </Billboard>
+    </group>
+  );
+}
 
 function DriftingProp({ texData, placement, idx }) {
   const ref = useRef();
@@ -166,6 +252,11 @@ export default function AmbientSkyProps() {
         if (!texData) return null;
         return <DriftingProp key={idx} texData={texData} placement={p} idx={idx} />;
       })}
+
+      {/* HD Hot-Air Balloons replacing pixelated BG.png balloons */}
+      {HD_BALLOONS.map((item, idx) => (
+        <FloatingHdBalloon key={`hd-balloon-${idx}`} item={item} idx={idx} />
+      ))}
 
       {/* Custom High-Craft Floating Hills — Each Used Once */}
       <group position={[-17.6, 5.2, -73.2]}>

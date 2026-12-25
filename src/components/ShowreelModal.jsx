@@ -149,17 +149,42 @@ export default function ShowreelModal({ isOpen, onClose }) {
                         loop
                         muted
                         playsInline
-                        controls
+                        disablePictureInPicture
+                        onVolumeChange={(e) => {
+                          e.currentTarget.muted = true;
+                        }}
+                        onContextMenu={(e) => e.preventDefault()}
                         className="w-full h-full object-cover"
                       />
                     </div>
                   ))}
+                </div>
+              ) : currentWork.isVertical ? (
+                <div className="w-full h-full flex items-center justify-center p-4 bg-[radial-gradient(circle_at_center,#2B2927_0%,#12100F_100%)]">
+                  <div className="relative h-full max-h-[64vh] aspect-[9/16] rounded-[1.5rem] overflow-hidden bg-black border-[4px] border-[#3D3A37] shadow-[0_18px_45px_rgba(0,0,0,0.65)]">
+                    <video
+                      key={currentWork.videoUrl}
+                      src={currentWork.videoUrl}
+                      controls
+                      controlsList="nodownload noremoteplayback"
+                      disablePictureInPicture
+                      onContextMenu={(e) => e.preventDefault()}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      className="w-full h-full object-contain bg-black"
+                    />
+                  </div>
                 </div>
               ) : (
                 <video
                   key={currentWork.videoUrl}
                   src={currentWork.videoUrl}
                   controls
+                  controlsList="nodownload noremoteplayback"
+                  disablePictureInPicture
+                  onContextMenu={(e) => e.preventDefault()}
                   autoPlay
                   loop
                   playsInline

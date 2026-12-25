@@ -189,56 +189,14 @@ export default function App() {
             <Volume2 className="w-4 h-4 text-[#B84A39]" />
             <span>Board the Train →</span>
           </button>
-          <button
-            onClick={() => handleBoardTrain(false)}
-            className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#8C6249] hover:text-[#2B2927] transition-colors cursor-pointer"
-          >
-            Enter without sound
-          </button>
+          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#8C6249]/85">
+            Best experienced with sound on • Mute anytime
+          </p>
         </div>
       </div>
 
       {/* 3D Isometric Clay Experience Canvas */}
       <Experience scrollProgressRef={scrollProgressRef} />
-
-      {/* Top Navigation Bar */}
-      <header className="fixed top-0 inset-x-0 z-30 px-5 md:px-10 h-16 md:h-20 flex items-center justify-between pointer-events-none">
-        <button
-          onClick={() => scrollToProgress(0)}
-          className="pointer-events-auto font-display text-xl md:text-2xl font-extrabold tracking-wide uppercase text-[#2B2927] hover:text-[#B84A39] transition-colors"
-        >
-          KRISHNAKANTH
-        </button>
-
-        <nav className="hidden md:flex items-center gap-8 pointer-events-auto font-display text-sm font-bold tracking-widest uppercase text-[#2B2927]/85">
-          <button
-            onClick={() => scrollToProgress(0.19)}
-            className="hover:text-[#B84A39] transition-colors"
-          >
-            ABOUT
-          </button>
-          <button
-            onClick={() => scrollToProgress(0.36)}
-            className="flex items-center gap-2 hover:text-[#B84A39] transition-colors"
-          >
-            <span>THE ROUTE</span>
-            <span className="w-12 h-1.5 rounded-full bg-[#2B2927]/15 overflow-hidden inline-block">
-              <span
-                className="block h-full bg-[#B84A39]"
-                style={{ width: `${Math.round(uiProgress * 100)}%` }}
-              />
-            </span>
-          </button>
-          <button
-            onClick={() => scrollToProgress(1.0)}
-            className="hover:text-[#B84A39] transition-colors"
-          >
-            TERMINUS
-          </button>
-        </nav>
-
-        <div className="hidden md:block w-28" aria-hidden="true" />
-      </header>
 
       {/* Giant Left-Side Editorial Background Typography — Staggered Letter Fade-In/Out for All Stations */}
       <div className="fixed left-4 sm:left-5 md:left-12 top-14 sm:top-16 md:top-[22%] z-10 pointer-events-none select-none max-w-[90vw] md:max-w-[44vw]">

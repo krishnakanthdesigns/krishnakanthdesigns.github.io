@@ -231,10 +231,21 @@ export const PORTFOLIO_DATA = {
         'Short UI animation showing a prompt-to-portfolio chat interaction with crisp timing.',
     },
     {
+      id: 'google-lens-reel',
+      category: 'motion',
+      tabLabel: 'Google Lens (9:16)',
+      badge: '05 PRODUCT EXPLAINER',
+      title: 'Google Lens — Product Explainer',
+      tools: ['After Effects'],
+      videoUrl: './assets/motion/google-lens.mp4',
+      isVertical: true,
+      description: 'A short product explainer video for Google Lens.',
+    },
+    {
       id: 'documentary',
       category: 'motion',
       tabLabel: 'Documentary Editing',
-      badge: '05 DOCUMENTARY',
+      badge: '06 DOCUMENTARY',
       title: 'Documentary Style Visual Editing',
       tools: ['After Effects', 'Rotoscoping'],
       videoGrid: [

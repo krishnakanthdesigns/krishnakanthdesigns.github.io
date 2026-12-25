@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -19,6 +19,17 @@ export default function TicketCard({
   onOpenCaseStudy,
 }) {
   const [copied, setCopied] = useState(false);
+  const [delayedVisible, setDelayedVisible] = useState(false);
+
+  // Deliberate 550ms beat after the left headline fades in before the right ticket prints out
+  useEffect(() => {
+    if (!visible) {
+      setDelayedVisible(false);
+      return;
+    }
+    const timer = setTimeout(() => setDelayedVisible(true), 550);
+    return () => clearTimeout(timer);
+  }, [visible, station?.id]);
 
   if (!station) return null;
 
@@ -57,7 +68,7 @@ export default function TicketCard({
       className={`fixed z-30 transition-opacity duration-300
         bottom-[62px] left-3 right-3 md:left-auto md:right-6 md:bottom-auto md:top-6
         ${station.isAboutCard ? 'md:w-[355px]' : 'md:w-[272px]'}
-        ${visible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+        ${delayedVisible ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
     >
       {/* Thermal Ticket Printer Housing — Ticket Emerges Directly Out of the Inner Dark Slit */}
       <div className="relative">
@@ -69,8 +80,8 @@ export default function TicketCard({
         {/* Overflow-hidden Mask Starting Right Inside the Dark Slit (z-20 in front of lower bezel lip) */}
         <div className="-mt-[9px] relative z-20 overflow-hidden">
           <div
-            key={`${station.id}-${visible ? 'in' : 'out'}`}
-            className={`ticket-notched !rounded-t-none overflow-hidden ${visible ? 'animate-ticket-print' : ''}`}
+            key={`${station.id}-${delayedVisible ? 'in' : 'out'}`}
+            className={`ticket-notched !rounded-t-none overflow-hidden ${delayedVisible ? 'animate-ticket-print' : ''}`}
           >
             {/* Subtle Inner Slot Shadow Cast on Top of the Paper */}
             <div className="h-3 w-full bg-[#B84A39] shadow-[inset_0_3px_4px_rgba(0,0,0,0.3)]" />
@@ -216,7 +227,6 @@ export default function TicketCard({
                 className="w-full rounded-lg bg-[#F6C343] hover:bg-[#eab32b] active:scale-[0.98] transition-all py-2.5 px-3 font-display text-sm font-extrabold uppercase tracking-wider text-[#2B2927] shadow-sm flex items-center justify-center gap-1.5"
               >
                 <span>{ticket.ctaLabel}</span>
-                {ticket.ctaAction === 'external' && <ArrowRight className="w-3.5 h-3.5" />}
               </button>
             </div>
           )}
