@@ -83,18 +83,25 @@ export function playTicketPrintSound(delayMs = 550) {
   noise.stop(t0 + dur);
 }
 
-const AUDIO_CACHE = {};
-let activeVoiceAudio = null;
+const BUFFER_CACHE = {};
+let activeVoiceSource = null;
 let pendingSpeechTimer = null;
 
-function getStationAudio(stationId) {
-  if (typeof window === 'undefined') return null;
-  if (!AUDIO_CACHE[stationId]) {
-    const audio = new Audio(`./assets/audio/${stationId}.wav`);
-    audio.preload = 'auto';
-    AUDIO_CACHE[stationId] = audio;
+async function loadStationBuffer(stationId) {
+  const ctx = getAudioContext();
+  if (!ctx) return null;
+  if (BUFFER_CACHE[stationId]) return BUFFER_CACHE[stationId];
+
+  try {
+    const res = await fetch(`./assets/audio/${stationId}.wav`);
+    if (!res.ok) return null;
+    const arrayBuf = await res.arrayBuffer();
+    const audioBuf = await ctx.decodeAudioData(arrayBuf);
+    BUFFER_CACHE[stationId] = audioBuf;
+    return audioBuf;
+  } catch {
+    return null;
   }
-  return AUDIO_CACHE[stationId];
 }
 
 export function announceStation(stationId) {
@@ -102,18 +109,25 @@ export function announceStation(stationId) {
   playStationChime();
   playTicketPrintSound(550);
 
-  const audio = getStationAudio(stationId);
-  if (!audio) return;
+  const ctx = getAudioContext();
+  if (!ctx) return;
 
-  pendingSpeechTimer = setTimeout(() => {
+  pendingSpeechTimer = setTimeout(async () => {
     pendingSpeechTimer = null;
+    const buffer = await loadStationBuffer(stationId);
+    if (!buffer) return;
     try {
-      audio.currentTime = 0;
-      audio.volume = 1.0;
-      activeVoiceAudio = audio;
-      audio.play().catch(() => {});
+      if (ctx.state === 'suspended') await ctx.resume();
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      const gain = ctx.createGain();
+      gain.gain.value = 1.0;
+      source.connect(gain);
+      gain.connect(ctx.destination);
+      activeVoiceSource = source;
+      source.start(0);
     } catch {
-      // Ignore playback errors on restricted browsers
+      // Ignore playback errors
     }
   }, 420); // Speak right after the warm 3-note metro chime
 }
@@ -123,13 +137,12 @@ export function stopAnnouncement() {
     clearTimeout(pendingSpeechTimer);
     pendingSpeechTimer = null;
   }
-  if (activeVoiceAudio) {
+  if (activeVoiceSource) {
     try {
-      activeVoiceAudio.pause();
-      activeVoiceAudio.currentTime = 0;
+      activeVoiceSource.stop();
     } catch {
-      // ignore
+      // ignore if already stopped
     }
-    activeVoiceAudio = null;
+    activeVoiceSource = null;
   }
 }

@@ -5,6 +5,7 @@ import {
   Copy,
   Download,
   ExternalLink,
+  Film,
   Linkedin,
   Mail,
   RotateCcw,
@@ -17,6 +18,7 @@ export default function TicketCard({
   onScrollToProgress,
   onOpenShowreel,
   onOpenCaseStudy,
+  onOpenCredits,
 }) {
   const [copied, setCopied] = useState(false);
   const [delayedVisible, setDelayedVisible] = useState(false);
@@ -182,7 +184,14 @@ export default function TicketCard({
                 </a>
               </div>
 
-              <div className="ticket-divider pt-3">
+              <div className="ticket-divider pt-3 space-y-2">
+                <button
+                  onClick={onOpenCredits}
+                  className="w-full rounded-lg bg-[#2B2927] hover:bg-[#B84A39] active:scale-[0.98] transition-all py-2 px-3 font-display text-xs font-extrabold uppercase tracking-wider text-[#FFF6E5] shadow-sm flex items-center justify-center gap-1.5"
+                >
+                  <Film className="w-3.5 h-3.5 text-[#F6C343]" />
+                  <span>Watch End Credits</span>
+                </button>
                 <button
                   onClick={handlePrimaryCta}
                   className="w-full rounded-lg bg-[#F6C343] hover:bg-[#eab32b] active:scale-[0.98] transition-all py-2.5 px-3 font-display text-sm font-extrabold uppercase tracking-wider text-[#2B2927] shadow-sm flex items-center justify-center gap-1.5"

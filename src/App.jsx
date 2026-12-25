@@ -10,6 +10,7 @@ import ShowreelModal from './components/ShowreelModal.jsx';
 import ClassicView from './components/ClassicView.jsx';
 import VertexCaseStudy from './components/VertexCaseStudy.jsx';
 import SmartChefCaseStudy from './components/SmartChefCaseStudy.jsx';
+import EndCreditsModal from './components/EndCreditsModal.jsx';
 import { PORTFOLIO_DATA } from './data/portfolioData.js';
 
 function getActiveStationIndex(progress) {
@@ -27,6 +28,7 @@ export default function App() {
   const [ticketReady, setTicketReady] = useState(false);
   const [classicMode, setClassicMode] = useState(false);
   const [showreelOpen, setShowreelOpen] = useState(false);
+  const [creditsOpen, setCreditsOpen] = useState(false);
   const [activeCaseStudy, setActiveCaseStudy] = useState(null);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const [activeStationIdx, setActiveStationIdx] = useState(0);
@@ -112,12 +114,12 @@ export default function App() {
   // Pause Lenis scroll when a full-screen case study or modal is open
   useEffect(() => {
     if (!lenisRef.current) return;
-    if (activeCaseStudy || showreelOpen) {
+    if (activeCaseStudy || showreelOpen || creditsOpen) {
       lenisRef.current.stop();
     } else {
       lenisRef.current.start();
     }
-  }, [activeCaseStudy, showreelOpen]);
+  }, [activeCaseStudy, showreelOpen, creditsOpen]);
 
   const scrollToProgress = useCallback((targetProgress) => {
     const maxScroll = Math.max(
@@ -300,6 +302,10 @@ export default function App() {
           stopAnnouncement();
           setActiveCaseStudy(id);
         }}
+        onOpenCredits={() => {
+          stopAnnouncement();
+          setCreditsOpen(true);
+        }}
       />
 
       {/* Fixed Bottom-Right Audio Guide Toggle (Clearly Visible & Inviting) */}
@@ -331,6 +337,13 @@ export default function App() {
       <ShowreelModal
         isOpen={showreelOpen}
         onClose={() => setShowreelOpen(false)}
+      />
+
+      {/* Cinematic Movie End Credits Roll after Terminus */}
+      <EndCreditsModal
+        isOpen={creditsOpen}
+        onClose={() => setCreditsOpen(false)}
+        onReturnStart={() => scrollToProgress(0)}
       />
 
       {/* Redesigned Sunlit Editorial Case Studies */}
