@@ -279,16 +279,5 @@ export const PORTFOLIO_DATA = {
       description:
         'High-craft 3D audiophile product showcase with interactive lighting, exploded acoustic architecture, and fluid scroll choreography.',
     },
-    {
-      id: 'lighting-studio',
-      category: 'ai',
-      tabLabel: 'Pack-Shot Lighting & QC',
-      badge: '03 AI + 3D',
-      title: '3D Pack-Shot Lighting & Quality Control Lab',
-      tools: ['Three.js', '3D Lighting', 'Quality Control'],
-      demoUrl: './ai-demos/lighting-studio/index.html',
-      description:
-        'Interactive 3D product pack-shot studio — orbit the product, adjust key light angle, height, color temperature, material finish, and toggle the QC Audit safe-frame.',
-    },
   ],
 };
