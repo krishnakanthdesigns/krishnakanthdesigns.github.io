@@ -1,4 +1,4 @@
-// Warm 3-note Metro/Railway PA Chime (Web Audio API) + Voice Announcement (Web Speech API)
+// Warm 3-note Metro/Railway PA Chime + Studio-Quality Gemini TTS Station Voices + Subtle Ticket Paper-Slide
 
 let audioCtx = null;
 
@@ -22,7 +22,7 @@ export function playStationChime() {
   if (!ctx) return;
 
   const now = ctx.currentTime;
-  const notes = [659.25, 830.61, 987.77]; // E5, G#5, B5 warm major triad
+  const notes = [659.25, 830.61, 987.77];
 
   notes.forEach((freq, idx) => {
     const osc = ctx.createOscillator();
@@ -43,75 +43,8 @@ export function playStationChime() {
   });
 }
 
-const STATION_ANNOUNCEMENTS = {
-  mas: "Departing Chennai Central! Welcome aboard Krishnakanth's portfolio. Scroll down slowly to depart.",
-  depot: 'Now arriving at Pilot Depot! Have an overview of what I can do.',
-  vertex: 'Now arriving at Vertex! Unifying enterprise workflows into one calm hub. Check out the case study!',
-  'smart-chef': 'Now arriving at Smart Chef! Cooking made effortless with an AI companion. Check out the case study!',
-  showreel: 'Now arriving at Digital Explorations! Explore 3D, motion, and interactive AI works!',
-  terminus: "Final stop, The Terminus! Thanks for riding along. Let's build something great!",
-};
-
-function pickNaturalFemaleVoice() {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
-  const voices = window.speechSynthesis.getVoices() || [];
-  if (!voices.length) return null;
-
-  const englishVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
-
-  // 1. First priority: Cloud / Neural / Natural female voices (most human-sounding)
-  const neuralMatch = englishVoices.find((v) => {
-    const n = v.name.toLowerCase();
-    return (
-      (n.includes('natural') || n.includes('neural') || n.includes('online')) &&
-      (n.includes('aria') || n.includes('jenny') || n.includes('neerja') || n.includes('sonia') || n.includes('libby') || n.includes('ava') || n.includes('emma'))
-    );
-  });
-  if (neuralMatch) return neuralMatch;
-
-  // 2. Second priority: Google's high-quality female voices in Chrome & Apple's Samantha
-  const preferredNames = [
-    'google uk english female',
-    'google us english',
-    'samantha',
-    'aria',
-    'jenny',
-    'neerja',
-    'sonia',
-    'karen',
-    'moira',
-    'victoria',
-    'zira',
-    'female',
-  ];
-
-  for (const name of preferredNames) {
-    const match = englishVoices.find((v) => v.name.toLowerCase().includes(name));
-    if (match) return match;
-  }
-
-  return englishVoices[0] || voices[0];
-}
-
-// Pre-warm voice list in Chrome/Edge (voices load asynchronously)
-if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-  window.speechSynthesis.getVoices();
-  window.speechSynthesis.onvoiceschanged = () => {
-    window.speechSynthesis.getVoices();
-  };
-}
-
-let pendingSpeechTimer = null;
-let ticketAudio = typeof window !== 'undefined' ? new Audio('./assets/audio/ticket-print.mp3') : null;
-if (ticketAudio) {
-  ticketAudio.preload = 'auto';
-}
-let ticketStartTimer = null;
-let ticketStopTimer = null;
-
 /**
- * Synthesizes a whisper-soft, subtle thermal paper-slide sound (zero harsh clicks)
- * synced to the right-side ticket printing animation.
+ * Synthesizes a subtle, speaker-friendly thermal paper-slide sound synced to the ticket print.
  */
 export function playTicketPrintSound(delayMs = 550) {
   const ctx = getAudioContext();
@@ -120,12 +53,10 @@ export function playTicketPrintSound(delayMs = 550) {
   const t0 = ctx.currentTime + delayMs / 1000;
   const dur = 0.52;
 
-  // Soft high-passed paper-slide whisper
   const bufferSize = Math.floor(ctx.sampleRate * dur);
   const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
   const output = noiseBuffer.getChannelData(0);
   for (let i = 0; i < bufferSize; i++) {
-    // Gentle 9-step paper-feed envelope
     const progress = i / bufferSize;
     const stepPulse = 0.65 + 0.35 * Math.sin(progress * Math.PI * 18);
     output[i] = (Math.random() * 2 - 1) * stepPulse;
@@ -152,29 +83,39 @@ export function playTicketPrintSound(delayMs = 550) {
   noise.stop(t0 + dur);
 }
 
+const AUDIO_CACHE = {};
+let activeVoiceAudio = null;
+let pendingSpeechTimer = null;
+
+function getStationAudio(stationId) {
+  if (typeof window === 'undefined') return null;
+  if (!AUDIO_CACHE[stationId]) {
+    const audio = new Audio(`./assets/audio/${stationId}.wav`);
+    audio.preload = 'auto';
+    AUDIO_CACHE[stationId] = audio;
+  }
+  return AUDIO_CACHE[stationId];
+}
+
 export function announceStation(stationId) {
   stopAnnouncement();
   playStationChime();
   playTicketPrintSound(550);
 
-  const text = STATION_ANNOUNCEMENTS[stationId];
-  if (!text || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+  const audio = getStationAudio(stationId);
+  if (!audio) return;
 
-  try {
-    pendingSpeechTimer = setTimeout(() => {
-      pendingSpeechTimer = null;
-      const utterance = new SpeechSynthesisUtterance(text);
-      const femaleVoice = pickNaturalFemaleVoice();
-      if (femaleVoice) utterance.voice = femaleVoice;
-      utterance.lang = femaleVoice?.lang || 'en-GB';
-      utterance.rate = 1.1; // Crisp, confident, bold announcement pace
-      utterance.pitch = 1.0;
-      utterance.volume = 1.0;
-      window.speechSynthesis.speak(utterance);
-    }, 420); // Speak right after the warm 3-note metro chime
-  } catch {
-    // Ignore speech synthesis errors on restricted browsers
-  }
+  pendingSpeechTimer = setTimeout(() => {
+    pendingSpeechTimer = null;
+    try {
+      audio.currentTime = 0;
+      audio.volume = 1.0;
+      activeVoiceAudio = audio;
+      audio.play().catch(() => {});
+    } catch {
+      // Ignore playback errors on restricted browsers
+    }
+  }, 420); // Speak right after the warm 3-note metro chime
 }
 
 export function stopAnnouncement() {
@@ -182,18 +123,13 @@ export function stopAnnouncement() {
     clearTimeout(pendingSpeechTimer);
     pendingSpeechTimer = null;
   }
-  if (ticketStartTimer) {
-    clearTimeout(ticketStartTimer);
-    ticketStartTimer = null;
-  }
-  if (ticketStopTimer) {
-    clearTimeout(ticketStopTimer);
-    ticketStopTimer = null;
-  }
-  if (ticketAudio) {
-    ticketAudio.pause();
-  }
-  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
+  if (activeVoiceAudio) {
+    try {
+      activeVoiceAudio.pause();
+      activeVoiceAudio.currentTime = 0;
+    } catch {
+      // ignore
+    }
+    activeVoiceAudio = null;
   }
 }
