@@ -152,10 +152,9 @@ export default function SmartChefCaseStudy({ onClose, onOpenVertex }) {
             </p>
 
             {/* Clean Metadata Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+            <div className="grid grid-cols-2 gap-3 pt-2 max-w-md">
               {[
                 { label: 'Role', value: 'Lead UI/UX Designer' },
-                { label: 'Timeline', value: '1 Week Sprint' },
                 { label: 'Focus', value: 'UX + Monetization' },
               ].map((m) => (
                 <div

@@ -9,27 +9,27 @@ export const PORTFOLIO_DATA = {
     resumeUrl: './resume/KRISHNAKANTH-M-Resume.pdf',
     profilePhoto: './assets/profile/krishnakanth.png',
     summary:
-      'Multi-disciplinary designer with 2+ years of experience crafting user-centered interfaces, 3D motion systems, and high-craft visual identities. Blending engineering clarity with tactile storytelling — inspired by the rhythm of Chennai Central.',
+      '3D Motion and Visual Designer with 2 years of experience creating high-quality product visuals and motion content. Strong background in product pack shots and visual quality control. Recognised for attention to detail, fast learning, and consistency in quality delivery.',
     pillars: [
       {
         index: '01',
         title: '3D & Motion',
-        detail: 'Blender, After Effects, kinetic visuals & product animation.',
+        detail: 'Blender (Modelling, Lighting, Rendering, Animation), After Effects (Motion Graphics).',
       },
       {
         index: '02',
-        title: 'Design & Tooling',
-        detail: 'Figma, Photoshop, Illustrator, scalable visual systems.',
+        title: 'Design',
+        detail: 'Photoshop, Illustrator, Figma.',
       },
       {
         index: '03',
-        title: 'UX/UI Architecture',
-        detail: 'User-centered design, wireframes, high-fidelity UI.',
+        title: 'UX/UI',
+        detail: 'User-centered Design, UI designs, Design thinking, Prototyping, Wireframing.',
       },
       {
         index: '04',
         title: 'Quality Control',
-        detail: 'Visual audits, consistency checks, cross-team collaboration.',
+        detail: 'Visual checks, Maintaining consistency, Constructive feedback.',
       },
     ],
   },

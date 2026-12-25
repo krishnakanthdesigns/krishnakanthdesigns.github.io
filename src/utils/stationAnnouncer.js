@@ -44,12 +44,12 @@ export function playStationChime() {
 }
 
 const STATION_ANNOUNCEMENTS = {
-  mas: "Departing Chennai Central... Welcome aboard Krishnakanth's portfolio. Scroll down slowly to depart.",
-  depot: 'Arriving at Pilot Depot... Have an overview of what I can do.',
-  vertex: 'Arriving at Vertex... Unifying enterprise workflows into one calm hub.',
-  'smart-chef': 'Arriving at Smart Chef... Cooking made effortless with an AI companion.',
-  showreel: 'Arriving at Digital Explorations... 3D, motion, and visual storytelling in action.',
-  terminus: "Final stop, The Terminus... Thanks for riding along, let's build something great.",
+  mas: "Departing Chennai Central! Welcome aboard Krishnakanth's portfolio. Scroll down slowly to depart.",
+  depot: 'Now arriving at Pilot Depot! Have an overview of what I can do.',
+  vertex: 'Now arriving at Vertex! Unifying enterprise workflows into one calm hub. Check out the case study!',
+  'smart-chef': 'Now arriving at Smart Chef! Cooking made effortless with an AI companion. Check out the case study!',
+  showreel: 'Now arriving at Digital Explorations! Explore 3D, motion, and interactive AI works!',
+  terminus: "Final stop, The Terminus! Thanks for riding along. Let's build something great!",
 };
 
 function pickNaturalFemaleVoice() {
@@ -101,30 +101,37 @@ if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
   };
 }
 
+let pendingSpeechTimer = null;
+
 export function announceStation(stationId) {
+  stopAnnouncement();
   playStationChime();
 
   const text = STATION_ANNOUNCEMENTS[stationId];
   if (!text || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
 
   try {
-    window.speechSynthesis.cancel();
-    setTimeout(() => {
+    pendingSpeechTimer = setTimeout(() => {
+      pendingSpeechTimer = null;
       const utterance = new SpeechSynthesisUtterance(text);
       const femaleVoice = pickNaturalFemaleVoice();
       if (femaleVoice) utterance.voice = femaleVoice;
       utterance.lang = femaleVoice?.lang || 'en-GB';
-      utterance.rate = 0.94;
-      utterance.pitch = 1.0; // Natural unshifted pitch avoids metallic/robotic artifacts
-      utterance.volume = 0.88;
+      utterance.rate = 1.1; // Crisp, confident, bold announcement pace
+      utterance.pitch = 1.0;
+      utterance.volume = 1.0;
       window.speechSynthesis.speak(utterance);
-    }, 480); // speak right after the 3-note chime
+    }, 360); // speak crisply right after the 3-note chime
   } catch {
     // Ignore speech synthesis errors on restricted browsers
   }
 }
 
 export function stopAnnouncement() {
+  if (pendingSpeechTimer) {
+    clearTimeout(pendingSpeechTimer);
+    pendingSpeechTimer = null;
+  }
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }

@@ -328,8 +328,14 @@ export default function App() {
         station={activeStation}
         visible={ticketReady && inStationZone}
         onScrollToProgress={scrollToProgress}
-        onOpenShowreel={() => setShowreelOpen(true)}
-        onOpenCaseStudy={(id) => setActiveCaseStudy(id)}
+        onOpenShowreel={() => {
+          stopAnnouncement();
+          setShowreelOpen(true);
+        }}
+        onOpenCaseStudy={(id) => {
+          stopAnnouncement();
+          setActiveCaseStudy(id);
+        }}
       />
 
       {/* Fixed Bottom-Right Audio Guide Toggle (Clearly Visible & Inviting) */}

@@ -170,18 +170,14 @@ function CharacterModel({ targetHeight = 3.6, baseRotationY = 0.78 }) {
     };
   }, [normalizedScene, animations, rig]);
 
-  // Show first comment + quick playful "(don't rotate me)" fade-in/fade-out hint after the 2s intro
+  // Show first comment after intro; keep playful "(don't rotate me)" pill visible until user drags him
   useEffect(() => {
+    setShowHint(true);
     const t1 = setTimeout(() => {
       setShowComment(true);
-      setShowHint(true);
     }, 2600);
-    const t2 = setTimeout(() => {
-      setShowHint(false);
-    }, 4800);
     return () => {
       clearTimeout(t1);
-      clearTimeout(t2);
     };
   }, []);
 
@@ -201,6 +197,7 @@ function CharacterModel({ targetHeight = 3.6, baseRotationY = 0.78 }) {
       const deltaX = e.clientX - lastClientXRef.current;
       lastClientXRef.current = e.clientX;
       targetRotYRef.current += deltaX * 0.014;
+      setShowHint(false);
     };
 
     const endDrag = (e) => {
@@ -342,15 +339,16 @@ function CharacterModel({ targetHeight = 3.6, baseRotationY = 0.78 }) {
         </div>
       </Html>
 
-      {/* Quick Playful Fade-In / Fade-Out Hint Cleanly Below His Shoes */}
-      <Html position={[0, -0.95, 0]} center style={{ pointerEvents: 'none' }}>
-        <p
-          className={`whitespace-nowrap font-mono text-[10px] tracking-wider lowercase text-[#2B2927]/60 transition-all duration-500 ease-out select-none ${
+      {/* Playful Interactive Hint Pill Cleanly Below His Shoes (stays visible until dragged) */}
+      <Html position={[0, -0.78, 0]} center style={{ pointerEvents: 'none' }}>
+        <div
+          className={`whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-[#FFFDF9]/92 border border-[#8C6249]/25 px-3 py-1 shadow-sm font-mono text-[10px] font-bold tracking-wider text-[#2B2927] transition-all duration-500 ease-out select-none ${
             showHint ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'
           }`}
         >
-          (don&apos;t rotate me)
-        </p>
+          <span className="text-[#B84A39]">↻</span>
+          <span>don&apos;t rotate me</span>
+        </div>
       </Html>
     </group>
   );
