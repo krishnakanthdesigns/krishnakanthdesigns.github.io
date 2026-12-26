@@ -40,6 +40,12 @@ async function loadCreditsBuffer(audioCtx) {
   return loadPromise;
 }
 
+export function preloadCreditsMusic() {
+  const audioCtx = getAudioContext();
+  if (!audioCtx) return;
+  loadCreditsBuffer(audioCtx).catch(() => {});
+}
+
 export function startCreditsMusic() {
   stopCreditsMusic();
   const audioCtx = getAudioContext();
@@ -64,7 +70,7 @@ export function startCreditsMusic() {
       const targetVol = isMuted ? 0.0001 : 0.85;
       dest.gain.cancelScheduledValues(now);
       dest.gain.setValueAtTime(0.0001, now);
-      dest.gain.linearRampToValueAtTime(targetVol, now + 0.8);
+      dest.gain.linearRampToValueAtTime(targetVol, now + 0.25);
 
       currentSource = source;
       source.start(0);

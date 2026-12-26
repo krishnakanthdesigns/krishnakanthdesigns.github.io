@@ -109,6 +109,15 @@ export default function EndCreditsModal({ isOpen, onClose, onReturnStart }) {
     setCreditsMusicPaused(paused);
   }, [paused, isOpen]);
 
+  // Start a 3.5s fade-out at 24.5s (as Thanks text rolls in) so music ends right at 28s
+  useEffect(() => {
+    if (!isOpen || finished || paused) return;
+    const fadeTimer = setTimeout(() => {
+      fadeOutCreditsMusic(3.5);
+    }, 24500);
+    return () => clearTimeout(fadeTimer);
+  }, [isOpen, finished, paused]);
+
   const toggleMute = () => {
     setMuted((m) => {
       const next = !m;
@@ -190,7 +199,7 @@ export default function EndCreditsModal({ isOpen, onClose, onReturnStart }) {
         <div
           onAnimationEnd={() => {
             setFinished(true);
-            fadeOutCreditsMusic(3.5);
+            stopCreditsMusic();
           }}
           className={`movie-credits-track ${paused ? 'paused' : ''} ${isRolling ? 'rolling' : ''} self-start w-full max-w-2xl pb-16 space-y-14`}
         >

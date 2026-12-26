@@ -11,6 +11,7 @@ import ClassicView from './components/ClassicView.jsx';
 import VertexCaseStudy from './components/VertexCaseStudy.jsx';
 import SmartChefCaseStudy from './components/SmartChefCaseStudy.jsx';
 import EndCreditsModal from './components/EndCreditsModal.jsx';
+import { preloadCreditsMusic } from './utils/creditsMusic.js';
 import { PORTFOLIO_DATA } from './data/portfolioData.js';
 
 function getActiveStationIndex(progress) {
@@ -151,6 +152,13 @@ export default function App() {
       announceStation(activeStation.id);
     }
   }, [isLoading, soundEnabled, inStationZone, activeStation.id, activeCaseStudy, showreelOpen]);
+
+  // Preload end-credits MP3 once the user reaches Station 04 or Terminus so it starts with 0ms delay
+  useEffect(() => {
+    if (!isLoading && (activeStation.id === 'showreel' || activeStation.id === 'terminus')) {
+      preloadCreditsMusic();
+    }
+  }, [isLoading, activeStation.id]);
 
   const handleToggleSound = () => {
     setSoundEnabled((prev) => {
