@@ -8,6 +8,7 @@ import {
   setCreditsMusicMuted,
 } from '../utils/creditsMusic';
 import { stopAnnouncement } from '../utils/stationAnnouncer';
+import ChromaKeyVideo from './ChromaKeyVideo';
 
 const CREDITS_BLOCKS = [
   {
@@ -80,12 +81,14 @@ export default function EndCreditsModal({ isOpen, onClose, onReturnStart }) {
   const [paused, setPaused] = useState(false);
   const [finished, setFinished] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [characterDone, setCharacterDone] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
     setPaused(false);
     setFinished(false);
     setMuted(false);
+    setCharacterDone(false);
     setCreditsMusicMuted(false);
     stopAnnouncement();
     startCreditsMusic();
@@ -193,6 +196,18 @@ export default function EndCreditsModal({ isOpen, onClose, onReturnStart }) {
           <X className="w-3 h-3" />
         </button>
       </div>
+
+      {/* Left-Middle Rotoscoped 3D Character Animation (plays once from the start, scaled up & HD) */}
+      {!characterDone && (
+        <div className="hidden md:block fixed left-2 lg:left-6 top-1/2 -translate-y-1/2 z-10 w-80 lg:w-[440px] xl:w-[500px] pointer-events-none">
+          <ChromaKeyVideo
+            src="./assets/motion/end-credits-character.mp4"
+            paused={paused}
+            loop={false}
+            onEnded={() => setCharacterDone(true)}
+          />
+        </div>
+      )}
 
       {/* Fast 2-Column Credits Roll (self-start ensures true full height so it never stops midway) */}
       <div className="flex-1 relative overflow-hidden flex items-start justify-center px-5">
