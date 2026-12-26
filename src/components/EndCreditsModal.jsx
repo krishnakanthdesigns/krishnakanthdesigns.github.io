@@ -1,5 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Pause, Play, RotateCcw, X } from 'lucide-react';
+import { Pause, Play, RotateCcw, Volume2, VolumeX, X } from 'lucide-react';
+import {
+  startCreditsMusic,
+  stopCreditsMusic,
+  fadeOutCreditsMusic,
+  setCreditsMusicPaused,
+  setCreditsMusicMuted,
+} from '../utils/creditsMusic';
+import { stopAnnouncement } from '../utils/stationAnnouncer';
 
 const CREDITS_BLOCKS = [
   {
@@ -54,7 +62,6 @@ const CREDITS_BLOCKS = [
       'Most portfolios are a list of links. This one started with a simple question: what if visiting my work felt like boarding a morning train out of Chennai Central?',
       'I designed the concept, art direction, and every case study — then teamed up with AI to bring the 3D track, sunlit clay stations, and interactive moments to life.',
       'Every floating clay station, hot air balloon, and sky prop was generated with AI image tools and carefully cut out so it sits naturally in the sky instead of looking pasted on.',
-      'The Mini-Krishnakanth character with the propeller hat started out at a massive 42 MB — we shrunk him down to 1.2 MB without losing his charm so the ride loads fast.',
       'Even the tiny details got obsessed over: 6 custom station voice announcements made with Google AI Studio, a 3-note metro chime, and a subtle ticket-printer sound at every stop.',
     ],
   },
@@ -72,11 +79,17 @@ const CREDITS_BLOCKS = [
 export default function EndCreditsModal({ isOpen, onClose, onReturnStart }) {
   const [paused, setPaused] = useState(false);
   const [finished, setFinished] = useState(false);
+  const [muted, setMuted] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
     setPaused(false);
     setFinished(false);
+    setMuted(false);
+    setCreditsMusicMuted(false);
+    stopAnnouncement();
+    startCreditsMusic();
+
     const onKey = (e) => {
       if (e.key === 'Escape') onClose();
       if (e.key === ' ') {
@@ -85,8 +98,24 @@ export default function EndCreditsModal({ isOpen, onClose, onReturnStart }) {
       }
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      stopCreditsMusic();
+    };
   }, [isOpen, onClose]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    setCreditsMusicPaused(paused);
+  }, [paused, isOpen]);
+
+  const toggleMute = () => {
+    setMuted((m) => {
+      const next = !m;
+      setCreditsMusicMuted(next);
+      return next;
+    });
+  };
 
   if (!isOpen) return null;
 
@@ -130,6 +159,14 @@ export default function EndCreditsModal({ isOpen, onClose, onReturnStart }) {
 
       {/* Minimal Corner Controls */}
       <div className="fixed top-4 right-5 z-30 flex items-center gap-2">
+        <button
+          onClick={toggleMute}
+          className="inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/85 hover:text-white px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest transition-colors"
+          aria-label={muted ? 'Unmute credits music' : 'Mute credits music'}
+        >
+          {muted ? <VolumeX className="w-3 h-3" /> : <Volume2 className="w-3 h-3" />}
+          <span>{muted ? 'Muted' : 'Music'}</span>
+        </button>
         {!finished && (
           <button
             onClick={() => setPaused((p) => !p)}
@@ -151,7 +188,10 @@ export default function EndCreditsModal({ isOpen, onClose, onReturnStart }) {
       {/* Fast 2-Column Credits Roll (self-start ensures true full height so it never stops midway) */}
       <div className="flex-1 relative overflow-hidden flex items-start justify-center px-5">
         <div
-          onAnimationEnd={() => setFinished(true)}
+          onAnimationEnd={() => {
+            setFinished(true);
+            fadeOutCreditsMusic(3.5);
+          }}
           className={`movie-credits-track ${paused ? 'paused' : ''} ${isRolling ? 'rolling' : ''} self-start w-full max-w-2xl pb-16 space-y-14`}
         >
           {/* Opening Header */}

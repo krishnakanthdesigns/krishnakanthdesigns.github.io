@@ -1,18 +1,17 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
   ArrowLeft,
-  ArrowRight,
   Bell,
   Calendar,
   Check,
   CheckCircle2,
   Clock,
-  ExternalLink,
   Folder,
   Inbox,
   Layers,
   Link2,
   Mail,
+  Maximize2,
   MessageSquare,
   Plus,
   Send,
@@ -25,10 +24,20 @@ import {
 
 const LIVE_PROTOTYPE_URL = './vertex-prototype/index.html';
 
-export default function VertexCaseStudy({ onClose, onOpenSmartChef }) {
+export default function VertexCaseStudy({ onClose }) {
   const scrollContainerRef = useRef(null);
   const [readProgress, setReadProgress] = useState(0);
   const [compareMode, setCompareMode] = useState('before');
+  const [prototypeOpen, setPrototypeOpen] = useState(false);
+
+  useEffect(() => {
+    if (!prototypeOpen) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setPrototypeOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [prototypeOpen]);
 
   useEffect(() => {
     const el = scrollContainerRef.current;
@@ -81,15 +90,13 @@ export default function VertexCaseStudy({ onClose, onOpenSmartChef }) {
             </button>
           </nav>
 
-          <a
-            href={LIVE_PROTOTYPE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            onClick={() => setPrototypeOpen(true)}
             className="inline-flex items-center gap-1.5 rounded-full bg-[#F6C343] hover:bg-[#eab32b] text-[#2B2927] px-4 py-2 font-display text-xs md:text-sm font-extrabold uppercase tracking-wider transition-colors shadow-sm"
           >
             <span>Live Prototype</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+            <Maximize2 className="w-3.5 h-3.5" />
+          </button>
         </div>
         {/* Reading Progress Bar */}
         <div className="h-[3px] w-full bg-[#8C6249]/10">
@@ -224,49 +231,41 @@ export default function VertexCaseStudy({ onClose, onOpenSmartChef }) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
               {
                 num: '01',
-                tag: 'Broken Handoff Loop',
-                title: "Tasks moved forward. The right people didn't know.",
-                desc: 'When a Production member finished a 3D pass, Project Owners had to manually check spreadsheets or send follow-up pings. Newly assigned tasks sat unacknowledged in long email chains.',
-                note: 'Zero bidirectional trigger between planning and review.',
+                stat: '0 Auto-Alerts',
+                title: 'Missed Handoffs',
+                desc: 'Teams had to manually check sheets or ping each other just to know a task was done.',
               },
               {
                 num: '02',
-                tag: 'High Navigation Tax',
-                title: 'Finding the next action took 4+ context switches.',
-                desc: 'Project Owners spent up to 40% of their day bridging isolated apps: Outlook → Teams → Smartsheet → Outlook just to confirm a single schedule change.',
-                note: 'High-frequency actions buried 4–5 levels deep.',
+                stat: '4+ App Switches',
+                title: 'Constant Context Switching',
+                desc: 'Project Owners bounced between Outlook, Teams, and Smartsheet for one simple update.',
               },
               {
                 num: '03',
-                tag: 'Buried Requests',
-                title: 'Urgent client SLAs hid inside a busy inbox.',
-                desc: 'Critical milestone changes and approval requests were treated like passive conversational emails with no direct path to execution.',
-                note: 'Users had to read first, then hunt elsewhere to act.',
+                stat: 'Buried in Inbox',
+                title: 'Lost Client Requests',
+                desc: 'Urgent approvals and deadline changes got hidden inside long, busy email threads.',
               },
             ].map((p) => (
               <article
                 key={p.num}
-                className="rounded-2xl bg-[#FFFDF9] border border-[#8C6249]/15 p-6 shadow-sm flex flex-col justify-between space-y-5"
+                className="rounded-2xl bg-[#FFFDF9] border border-[#8C6249]/15 p-5 shadow-sm space-y-3"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-[#B84A39]">PROBLEM {p.num}</span>
-                    <span className="rounded-full bg-[#B84A39]/10 text-[#B84A39] px-2.5 py-0.5 font-mono text-[10px] font-bold">
-                      {p.tag}
-                    </span>
-                  </div>
-                  <h3 className="font-display text-2xl font-extrabold uppercase leading-tight text-[#2B2927]">
-                    {p.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-[#2B2927]/75">{p.desc}</p>
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs font-bold text-[#B84A39]">{p.num}</span>
+                  <span className="rounded-full bg-[#B84A39]/10 text-[#B84A39] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider">
+                    {p.stat}
+                  </span>
                 </div>
-                <div className="pt-3 border-t border-[#8C6249]/15">
-                  <p className="font-handwritten text-lg text-[#B84A39] leading-snug">→ {p.note}</p>
-                </div>
+                <h3 className="font-display text-2xl font-extrabold uppercase leading-tight text-[#2B2927]">
+                  {p.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-[#2B2927]/75">{p.desc}</p>
               </article>
             ))}
           </div>
@@ -280,8 +279,8 @@ export default function VertexCaseStudy({ onClose, onOpenSmartChef }) {
                 02 // Before vs. After
               </p>
               <h2 className="font-display text-4xl md:text-5xl font-extrabold uppercase leading-tight text-[#2B2927]">
-                From fragmented context switching to a{' '}
-                <span className="text-[#B84A39]">single source of action.</span>
+                3 separate tools →{' '}
+                <span className="text-[#B84A39]">1 connected workspace.</span>
               </h2>
             </div>
 
@@ -313,70 +312,70 @@ export default function VertexCaseStudy({ onClose, onOpenSmartChef }) {
           <div className="rounded-3xl bg-[#FFFDF9] border border-[#8C6249]/20 p-6 md:p-8 shadow-[0_14px_38px_rgba(140,98,73,0.1)]">
             {compareMode === 'before' ? (
               <div className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                  <div className="rounded-2xl bg-[#FFF8EE] border border-[#8C6249]/15 p-5 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="font-display text-sm font-extrabold uppercase text-[#2B6E91]">
-                        1. Outlook Inbox
-                      </span>
-                      <span className="font-mono text-[10px] text-[#8C6249]">08:30 AM</span>
-                    </div>
-                    <p className="text-xs font-bold text-[#2B2927]">
-                      URGENT: Social Cutdown V1 Master QC Handover
-                    </p>
-                    <p className="text-xs text-[#2B2927]/70 leading-relaxed">
-                      &ldquo;Can you verify the 9:16 conform and route to Amsterdam staging? Need this locked today.&rdquo;
-                    </p>
-                    <div className="rounded-lg bg-[#B84A39]/10 px-3 py-2 text-[11px] font-semibold text-[#B84A39]">
-                      Must leave Outlook to check calendar &amp; tasks
-                    </div>
-                  </div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#8C6249]">
+                    How 1 client update used to happen:
+                  </span>
+                  <span className="rounded-full bg-[#B84A39]/10 text-[#B84A39] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider">
+                    4 App Switches
+                  </span>
+                </div>
 
-                  <div className="rounded-2xl bg-[#FFF8EE] border border-[#8C6249]/15 p-5 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="font-display text-sm font-extrabold uppercase text-[#9A6B11]">
-                        2. Teams Schedule
-                      </span>
-                      <span className="font-mono text-[10px] text-[#8C6249]">10:00 – 13:00</span>
-                    </div>
-                    <p className="text-xs font-bold text-[#2B2927]">
-                      Krishnakanth — 3D Hero Animation Pass
-                    </p>
-                    <p className="text-xs text-[#2B2927]/70 leading-relaxed">
-                      Calendar block exists, but shows no live completion state or QC status.
-                    </p>
-                    <div className="rounded-lg bg-[#B84A39]/10 px-3 py-2 text-[11px] font-semibold text-[#B84A39]">
-                      Not linked to Smartsheet row or QC approval
-                    </div>
-                  </div>
-
-                  <div className="rounded-2xl bg-[#FFF8EE] border border-[#8C6249]/15 p-5 space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="font-display text-sm font-extrabold uppercase text-[#B84A39]">
-                        3. Smartsheet Tracker
-                      </span>
-                      <span className="font-mono text-[10px] text-[#8C6249]">Row 18</span>
-                    </div>
-                    <div className="text-xs space-y-1.5">
-                      <div className="flex justify-between py-1 border-b border-[#8C6249]/15">
-                        <span className="font-semibold">TSK-104 Hero 3D</span>
-                        <span className="text-[#9A6B11] font-mono text-[10px]">Finished ?</span>
+                {/* Clear Visual Step-by-Step Flow with Arrows */}
+                <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-3">
+                  {[
+                    {
+                      icon: Mail,
+                      app: 'Outlook',
+                      action: 'Client emails a change',
+                      iconBg: 'bg-[#E6F4FA] text-[#2B6E91]',
+                    },
+                    {
+                      icon: MessageSquare,
+                      app: 'Teams',
+                      action: 'Ping crew for status',
+                      iconBg: 'bg-[#FEF3D6] text-[#9A6B11]',
+                    },
+                    {
+                      icon: Table2,
+                      app: 'Smartsheet',
+                      action: 'Update row manually',
+                      iconBg: 'bg-[#FBEAE7] text-[#B84A39]',
+                    },
+                    {
+                      icon: Send,
+                      app: 'Outlook',
+                      action: 'Reply back to client',
+                      iconBg: 'bg-[#E6F4FA] text-[#2B6E91]',
+                    },
+                  ].map((item, idx, arr) => (
+                    <React.Fragment key={`${item.app}-${idx}`}>
+                      <div className="flex-1 rounded-2xl bg-[#FFF8EE] border border-[#8C6249]/15 p-4 flex items-center gap-3.5">
+                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${item.iconBg}`}>
+                          <item.icon className="w-5 h-5" />
+                        </div>
+                        <div className="min-w-0">
+                          <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#8C6249]">
+                            {item.app}
+                          </p>
+                          <p className="text-sm font-bold text-[#2B2927] leading-snug">
+                            {item.action}
+                          </p>
+                        </div>
                       </div>
-                      <div className="flex justify-between py-1">
-                        <span className="font-semibold">TSK-105 QC Conform</span>
-                        <span className="text-[#B84A39] font-mono text-[10px]">Pending PO</span>
-                      </div>
-                    </div>
-                    <div className="rounded-lg bg-[#B84A39]/10 px-3 py-2 text-[11px] font-semibold text-[#B84A39]">
-                      PO manually updates sheet after pinging crew
-                    </div>
-                  </div>
+                      {idx < arr.length - 1 && (
+                        <span className="text-[#B84A39]/60 font-bold text-lg text-center select-none shrink-0 rotate-90 lg:rotate-0">
+                          →
+                        </span>
+                      )}
+                    </React.Fragment>
+                  ))}
                 </div>
 
                 <div className="rounded-xl bg-[#B84A39]/10 border border-[#B84A39]/20 px-4 py-3 text-xs md:text-sm text-[#2B2927] flex items-center gap-3">
                   <X className="w-4 h-4 text-[#B84A39] shrink-0" />
                   <span>
-                    <strong>High cognitive load:</strong> Switching across 3 separate platforms drains production time and causes stalled handoffs.
+                    <strong>4 app switches for 1 simple update</strong> — every single time.
                   </span>
                 </div>
               </div>
@@ -542,26 +541,35 @@ export default function VertexCaseStudy({ onClose, onOpenSmartChef }) {
                 04 // Product Experience
               </p>
               <h2 className="font-display text-4xl md:text-5xl font-extrabold uppercase leading-tight text-[#2B2927]">
-                Explore the exact <span className="text-[#8C6249]">live Vertex prototype.</span>
+                Explore the <span className="text-[#8C6249]">live Vertex prototype.</span>
               </h2>
               <p className="text-sm text-[#2B2927]/75">
-                Interact directly with the real Resource Schedule, Actionable Mail, Role-Aware Quick Actions, and Notification Triggers right inside the frame below.
+                Open the interactive prototype in full screen to test the Resource Schedule, Actionable Mail, and Quick Actions without cramped scrolling.
               </p>
             </div>
 
-            <a
-              href={LIVE_PROTOTYPE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              onClick={() => setPrototypeOpen(true)}
               className="inline-flex items-center gap-2 rounded-full bg-[#2B2927] hover:bg-[#B84A39] text-[#FFF6E5] px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wider transition-colors self-start"
             >
               <span>Open Full-Screen</span>
-              <ExternalLink className="w-4 h-4" />
-            </a>
+              <Maximize2 className="w-4 h-4" />
+            </button>
           </div>
 
-          {/* Exact Live Vertex Prototype Embedded in Sunlit Browser Frame */}
-          <div className="rounded-3xl bg-[#FFFDF9] border border-[#8C6249]/20 overflow-hidden shadow-[0_18px_45px_rgba(140,98,73,0.12)]">
+          {/* Clickable Preview Card — launches true Full-Screen Prototype Overlay */}
+          <div
+            onClick={() => setPrototypeOpen(true)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setPrototypeOpen(true);
+              }
+            }}
+            className="group relative rounded-3xl bg-[#FFFDF9] border border-[#8C6249]/20 overflow-hidden shadow-[0_18px_45px_rgba(140,98,73,0.12)] cursor-pointer"
+          >
             <div className="bg-[#F4E9D8]/70 border-b border-[#8C6249]/15 px-5 py-3 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#B84A39]/70" />
@@ -573,17 +581,25 @@ export default function VertexCaseStudy({ onClose, onOpenSmartChef }) {
               </span>
               <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase text-[#2E7D5B]">
                 <span className="w-2 h-2 rounded-full bg-[#2E7D5B] animate-pulse" />
-                Live Interactive Prototype
+                Click to Open Full-Screen
               </span>
             </div>
 
-            <div className="w-full h-[680px] bg-white">
+            <div className="relative w-full h-[460px] bg-white overflow-hidden">
               <iframe
                 src={LIVE_PROTOTYPE_URL}
-                title="Vertex FlowOps Live Interactive Prototype"
-                className="w-full h-full border-0"
+                title="Vertex FlowOps Prototype Preview"
+                className="w-full h-full border-0 pointer-events-none select-none"
+                tabIndex={-1}
                 loading="lazy"
               />
+              {/* Clean Hover / Bottom Launch Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#2B2927]/55 via-[#2B2927]/10 to-transparent group-hover:from-[#2B2927]/65 transition-all flex items-end justify-center pb-8">
+                <span className="inline-flex items-center gap-2.5 rounded-full bg-[#F6C343] group-hover:bg-[#eab32b] text-[#2B2927] px-6 py-3 font-display text-sm font-extrabold uppercase tracking-wider shadow-xl transition-transform group-hover:scale-105">
+                  <Maximize2 className="w-4 h-4" />
+                  <span>Open Interactive Prototype Full-Screen</span>
+                </span>
+              </div>
             </div>
           </div>
         </section>
@@ -654,26 +670,64 @@ export default function VertexCaseStudy({ onClose, onOpenSmartChef }) {
             </blockquote>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-              <a
-                href={LIVE_PROTOTYPE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                onClick={() => setPrototypeOpen(true)}
                 className="inline-flex items-center gap-2 rounded-full bg-[#F6C343] hover:bg-[#eab32b] text-[#2B2927] px-6 py-3 font-display text-sm font-extrabold uppercase tracking-wider transition-colors"
               >
-                <span>Launch Interactive Prototype</span>
-                <ExternalLink className="w-4 h-4" />
-              </a>
+                <Maximize2 className="w-4 h-4" />
+                <span>Launch Full-Screen Prototype</span>
+              </button>
               <button
-                onClick={onOpenSmartChef}
+                onClick={onClose}
                 className="inline-flex items-center gap-2 rounded-full bg-[#FFF6E5]/15 hover:bg-[#FFF6E5]/25 text-[#FFF6E5] px-6 py-3 font-display text-sm font-extrabold uppercase tracking-wider transition-colors"
               >
-                <span>Next: Smart Chef Case Study</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowLeft className="w-4 h-4" />
+                <span>Back to 3D Journey</span>
               </button>
             </div>
           </div>
         </section>
       </main>
+
+      {/* True Full-Screen In-App Prototype Overlay (stays inside portfolio, zero new tabs) */}
+      {prototypeOpen && (
+        <div
+          data-lenis-prevent
+          role="dialog"
+          aria-modal="true"
+          aria-label="Vertex FlowOps Full-Screen Prototype"
+          className="fixed inset-0 z-[60] bg-white flex flex-col"
+        >
+          <div className="h-12 shrink-0 bg-[#2B2927] text-[#FFF6E5] px-4 md:px-6 flex items-center justify-between gap-4 border-b border-white/10">
+            <button
+              onClick={() => setPrototypeOpen(false)}
+              className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-[#B84A39] text-[#FFF6E5] px-3.5 py-1.5 font-display text-xs font-bold uppercase tracking-wider transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back to Case Study</span>
+            </button>
+
+            <span className="hidden sm:inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[#FFF6E5]/75">
+              <span className="w-2 h-2 rounded-full bg-[#2E7D5B]" />
+              Vertex FlowOps — Interactive Prototype
+            </span>
+
+            <button
+              onClick={() => setPrototypeOpen(false)}
+              className="inline-flex items-center gap-1 rounded-full bg-white/10 hover:bg-white/20 text-[#FFF6E5]/85 hover:text-white px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider transition-colors"
+            >
+              <span>Close</span>
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <iframe
+            src={LIVE_PROTOTYPE_URL}
+            title="Vertex FlowOps Full-Screen Interactive Prototype"
+            className="flex-1 w-full border-0 bg-white"
+          />
+        </div>
+      )}
     </div>
   );
 }

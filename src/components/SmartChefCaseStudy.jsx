@@ -3,14 +3,15 @@ import {
   ArrowLeft,
   CheckCircle2,
   ChefHat,
-  ExternalLink,
   Heart,
+  Maximize2,
   RotateCcw,
   Search,
   ShoppingBag,
   Smartphone,
   Sparkles,
   TrendingUp,
+  X,
 } from 'lucide-react';
 
 const LIVE_PROTOTYPE_URL = './smart-chef-prototype/index.html';
@@ -57,10 +58,20 @@ function PhoneMockup({
   );
 }
 
-export default function SmartChefCaseStudy({ onClose, onOpenVertex }) {
+export default function SmartChefCaseStudy({ onClose }) {
   const scrollContainerRef = useRef(null);
   const [readProgress, setReadProgress] = useState(0);
   const [protoKey, setProtoKey] = useState(0);
+  const [prototypeOpen, setPrototypeOpen] = useState(false);
+
+  useEffect(() => {
+    if (!prototypeOpen) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setPrototypeOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [prototypeOpen]);
 
   useEffect(() => {
     const el = scrollContainerRef.current;
@@ -113,15 +124,13 @@ export default function SmartChefCaseStudy({ onClose, onOpenVertex }) {
             </button>
           </nav>
 
-          <a
-            href={LIVE_PROTOTYPE_URL}
-            target="_blank"
-            rel="opener"
+          <button
+            onClick={() => setPrototypeOpen(true)}
             className="inline-flex items-center gap-1.5 rounded-full bg-[#F6C343] hover:bg-[#eab32b] text-[#2B2927] px-4 py-2 font-display text-xs md:text-sm font-extrabold uppercase tracking-wider transition-colors shadow-sm"
           >
             <span>Live Prototype</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+            <Maximize2 className="w-3.5 h-3.5" />
+          </button>
         </div>
         {/* Reading Progress Bar */}
         <div className="h-[3px] w-full bg-[#8C6249]/10">
@@ -432,15 +441,13 @@ export default function SmartChefCaseStudy({ onClose, onOpenVertex }) {
               </h2>
             </div>
 
-            <a
-              href={LIVE_PROTOTYPE_URL}
-              target="_blank"
-              rel="opener"
+            <button
+              onClick={() => setPrototypeOpen(true)}
               className="inline-flex items-center gap-2 rounded-full bg-[#2B2927] hover:bg-[#B84A39] text-[#FFF6E5] px-5 py-2.5 font-display text-sm font-extrabold uppercase tracking-wider transition-colors self-start"
             >
               <span>Open Full-Screen</span>
-              <ExternalLink className="w-4 h-4" />
-            </a>
+              <Maximize2 className="w-4 h-4" />
+            </button>
           </div>
 
           <div className="rounded-3xl bg-[#FFFDF9] border border-[#8C6249]/20 p-6 md:p-10 shadow-[0_18px_45px_rgba(140,98,73,0.12)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -496,15 +503,13 @@ export default function SmartChefCaseStudy({ onClose, onOpenVertex }) {
                 ))}
               </ul>
               <div className="pt-2">
-                <a
-                  href={LIVE_PROTOTYPE_URL}
-                  target="_blank"
-                  rel="opener"
+                <button
+                  onClick={() => setPrototypeOpen(true)}
                   className="inline-flex items-center gap-2 rounded-full bg-[#F6C343] hover:bg-[#eab32b] text-[#2B2927] px-6 py-3 font-display text-sm font-extrabold uppercase tracking-wider transition-colors shadow-sm"
                 >
-                  <span>Launch Live Prototype</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
+                  <Maximize2 className="w-4 h-4" />
+                  <span>Open Full-Screen Prototype</span>
+                </button>
               </div>
             </div>
           </div>
@@ -565,26 +570,64 @@ export default function SmartChefCaseStudy({ onClose, onOpenVertex }) {
             </blockquote>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-              <a
-                href={LIVE_PROTOTYPE_URL}
-                target="_blank"
-                rel="opener"
+              <button
+                onClick={() => setPrototypeOpen(true)}
                 className="inline-flex items-center gap-2 rounded-full bg-[#F6C343] hover:bg-[#eab32b] text-[#2B2927] px-6 py-3 font-display text-sm font-extrabold uppercase tracking-wider transition-colors"
               >
-                <span>Launch Interactive Prototype</span>
-                <ExternalLink className="w-4 h-4" />
-              </a>
+                <Maximize2 className="w-4 h-4" />
+                <span>Open Full-Screen Prototype</span>
+              </button>
               <button
-                onClick={onOpenVertex}
+                onClick={onClose}
                 className="inline-flex items-center gap-2 rounded-full bg-[#FFF6E5]/15 hover:bg-[#FFF6E5]/25 text-[#FFF6E5] px-6 py-3 font-display text-sm font-extrabold uppercase tracking-wider transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>Previous: Vertex Case Study</span>
+                <span>Back to 3D Journey</span>
               </button>
             </div>
           </div>
         </section>
       </main>
+
+      {/* True Full-Screen In-App Prototype Overlay (stays inside portfolio, zero new tabs) */}
+      {prototypeOpen && (
+        <div
+          data-lenis-prevent
+          role="dialog"
+          aria-modal="true"
+          aria-label="Smart Chef Full-Screen Prototype"
+          className="fixed inset-0 z-[60] bg-[#FAF6F1] flex flex-col"
+        >
+          <div className="h-12 shrink-0 bg-[#2B2927] text-[#FFF6E5] px-4 md:px-6 flex items-center justify-between gap-4 border-b border-white/10">
+            <button
+              onClick={() => setPrototypeOpen(false)}
+              className="inline-flex items-center gap-2 rounded-full bg-white/10 hover:bg-[#B84A39] text-[#FFF6E5] px-3.5 py-1.5 font-display text-xs font-bold uppercase tracking-wider transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back to Case Study</span>
+            </button>
+
+            <span className="hidden sm:inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[#FFF6E5]/75">
+              <span className="w-2 h-2 rounded-full bg-[#2E7D5B]" />
+              Smart Chef — Interactive Prototype
+            </span>
+
+            <button
+              onClick={() => setPrototypeOpen(false)}
+              className="inline-flex items-center gap-1 rounded-full bg-white/10 hover:bg-white/20 text-[#FFF6E5]/85 hover:text-white px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider transition-colors"
+            >
+              <span>Close</span>
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <iframe
+            src={LIVE_PROTOTYPE_URL}
+            title="Smart Chef Full-Screen Interactive Prototype"
+            className="flex-1 w-full border-0 bg-[#FAF6F1]"
+          />
+        </div>
+      )}
     </div>
   );
 }
